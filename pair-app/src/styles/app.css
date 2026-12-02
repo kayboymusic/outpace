@@ -167,7 +167,23 @@ footer { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 18px;
 .sparkline .line { stroke-width: 1.75; }
 .sparkline-skeleton { height: 56px; border-radius: var(--radius-input); background: var(--info-bg); }
 .card-verdict { margin: 0; display: grid; gap: 2px; font-size: 0.9375rem; }
-.card-verdict span { color: var(--ink-2); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.card-verdict span { color: var(--ink-2); font-size: 0.875rem; }
 .empty { padding: 32px 0; color: var(--ink-2); }
 .empty p { margin: 0 0 6px; }
 @media (max-width: 760px) { .search, .search input { flex-basis: 100%; width: 100%; } }
+
+/* Trade review */
+.review { border: 1px solid var(--line-strong); border-radius: var(--radius-card); padding: 16px; display: grid; gap: 12px; background: var(--canvas); }
+.review h3 { margin: 0; font-size: 1.125rem; }
+.review h3:focus { outline: none; }
+.review dl { margin: 0; display: grid; }
+.review dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.review dt { color: var(--ink-2); display: flex; align-items: baseline; gap: 8px; }
+.review dt .key { transform: translateY(-3px); }
+.review dd { margin: 0; text-align: right; font-weight: 600; }
+.review dd small { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.875rem; }
+.review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.review-actions .go { flex: 1 1 240px; }
+.pair-liq { grid-column: 1 / -1; margin: 0; color: var(--ink-2); font-size: 0.875rem; }
+.pair-review { grid-column: 1 / -1; }
+@media (max-width: 760px) { .review dl > div { grid-template-columns: 1fr; gap: 2px; } .review dd { text-align: left; } }

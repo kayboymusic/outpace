@@ -15,6 +15,7 @@ export const PairRecordSchema = z.object({
 export const PendingExecutionSchema = z.object({
   schemaVersion: z.literal(1), kind: z.enum(["open", "close"]), signature: z.string().min(1),
   lastValidBlockHeight: z.number().int().nonnegative(), pair: PairRecordSchema, sentAt: z.number(),
+  expectedPositions: z.array(z.tuple([z.string(), z.string().regex(/^-?\d+$/)])).optional(),
 });
 
 /** The pre-scaffold browser format (`outpace:v1:pairs:{wallet}` and `outpace:v1:pending:{wallet}`). */

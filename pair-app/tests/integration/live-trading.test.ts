@@ -5,7 +5,7 @@ import { createPhoenixGateway } from "../../src/infrastructure/phoenix/client";
 import { createAccountReader } from "../../src/infrastructure/phoenix/account-adapter";
 import { fetchMarkets } from "../../src/infrastructure/phoenix/market-adapter";
 import { httpRpc } from "../../src/infrastructure/solana/rpc-adapter";
-import { toBase64 } from "../../src/infrastructure/solana/transaction-builder";
+import { sameMessage, toBase64 } from "../../src/infrastructure/solana/transaction-builder";
 import { createTradePreparer } from "../../src/systems/trade-execution";
 import { closeLegs } from "../../src/systems/portfolio";
 import { AppError } from "../../src/domain/errors";
@@ -59,6 +59,16 @@ describe("app trade code on the live Phoenix program (INT-006, INT-007, INT-009,
           const fin = await simulateFinal(prepared.transaction); // the exact bytes the wallet would sign, with the tightened compute limit
           expect(fin.err).toBeNull();
           console.log(`open: ${prepared.transaction.length} bytes, compute used ${fin.unitsConsumed}`);
+          // The review's numbers come from the same transaction: expected positions, compute limit and fee ceiling.
+          expect(prepared.expectedPositions.get(A.id)).toBe(100n);
+          expect(prepared.expectedPositions.get(B.id)).toBe(-100n);
+          expect(prepared.computeUnits).toBeGreaterThanOrEqual(fin.unitsConsumed);
+          expect(prepared.maxNetworkFeeLamports).toBeLessThanOrEqual(33_000);
+          // A wallet's signature changes only the signature bytes; any other change must be caught.
+          const signedLike = prepared.transaction.slice(); signedLike.fill(7, 1, 65);
+          expect(sameMessage(signedLike, prepared.transaction)).toBe(true);
+          const tampered = signedLike.slice(); tampered[tampered.length - 1] ^= 1;
+          expect(sameMessage(tampered, prepared.transaction)).toBe(false);
           opened = true;
           await expect(preparer.prepare(auth, open(pb * 1.1))).rejects.toMatchObject({ code: "INSUFFICIENT_LIQUIDITY", opts: { programCode: 24578 } });
           refused = true;

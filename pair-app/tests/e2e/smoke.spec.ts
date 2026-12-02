@@ -99,3 +99,28 @@ test("health endpoint answers", async ({ request }) => {
   expect(["operational", "degraded", "unavailable"]).toContain(body.status);
   expect(body.services).toHaveProperty("rpc");
 });
+
+test("a connected wallet without a Phoenix account is told what to do, and nothing is signed", async ({ page }) => {
+  // A test-only Wallet Standard wallet. It can connect; any signing request fails the test.
+  await page.addInitScript(() => {
+    const account = { address: "6X9Fq2JToYAkzVKnBXN3pAVS3UhuVQhXwafWBegqu2Wq", // random, checked to have no Phoenix account (2 Dec 2026)
+      publicKey: new Uint8Array(32), chains: ["solana:mainnet"], features: ["solana:signTransaction"] };
+    const wallet = {
+      version: "1.0.0", name: "Test Wallet", icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8'/%3E%3C/svg%3E",
+      chains: ["solana:mainnet"], accounts: [],
+      features: {
+        "standard:connect": { version: "1.0.0", connect: async () => ({ accounts: [account] }) },
+        "standard:events": { version: "1.0.0", on: () => () => {} },
+        "solana:signTransaction": { version: "1.0.0", supportedTransactionVersions: [0], signTransaction: async () => { (window as any).__signRequested = true; throw new Error("User rejected the request"); } },
+      },
+    };
+    // Wallet Standard handshake: the app announces itself with "app-ready" once its wallet registry loads.
+    window.addEventListener("wallet-standard:app-ready", (e: any) => e.detail.register(wallet));
+  });
+  await page.goto("/trade/NVDA/AMD");
+  await page.getByRole("button", { name: "Connect Test Wallet" }).first().click();
+  await expect(page.getByText("6X9F…u2Wq")).toBeVisible();
+  await expect(page.getByText(/doesn't have a Phoenix account yet/)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("button", { name: /Review trade/ })).toBeDisabled();
+  expect(await page.evaluate(() => (window as any).__signRequested ?? false)).toBe(false);
+});

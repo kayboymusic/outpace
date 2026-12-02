@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { canOpen } from "../../config/feature-flags";
 import { maxNotionalPerLegUsd, RISK_POLICY } from "../../config/risk-policy";
@@ -7,6 +7,10 @@ import { NETWORK } from "../../config/environment";
 import { useLiveMarkets } from "../../hooks/useLiveMarkets";
 import { useNow } from "../../hooks/useNow";
 import { useTradeExecution } from "../../hooks/useTradeExecution";
+import { useSolBalance, useTraderState } from "../../hooks/useAccountChecks";
+import { estimateInitialMarginUsd } from "../../systems/trade-execution";
+import { STEP_LABEL } from "../../stores/executionStore";
+import { TradeReview } from "./TradeReview";
 import { useTradingAccount } from "../../hooks/useTradingAccount";
 import { useWalletSession } from "../../hooks/useWalletSession";
 import { price, units, usd } from "../../shared/format";
@@ -26,8 +30,13 @@ export function TradePanel({ long, short }: { long: MarketDefinition; short: Mar
   const { account } = useTradingAccount();
   const pending = usePortfolioStore((s) => s.pending);
   const pairCount = usePortfolioStore((s) => s.pairs.length);
-  const { step, notice } = useExecutionStore();
-  const execute = useTradeExecution();
+  const { step, notice, review: pendingReview } = useExecutionStore();
+  const { review, confirm, cancel } = useTradeExecution();
+  const traderState = useTraderState();
+  const walletLamports = useSolBalance();
+  const openReview = pendingReview?.kind === "open" ? pendingReview : null;
+  // A changed amount or limit is a different trade: drop any review of the old one (spec §5.3).
+  useEffect(() => { if (useExecutionStore.getState().review?.kind === "open") cancel(); }, [amount, slippageBps, cancel]);
 
   const quote = useMemo(() => quoteOpen({
     long, short, longBook: live.books[long.symbol], shortBook: live.books[short.symbol],
@@ -35,12 +44,13 @@ export function TradePanel({ long, short }: { long: MarketDefinition; short: Mar
     notionalPerLegUsd: Number(amount), slippageBps, feed: live, now,
   }), [long, short, live, amount, slippageBps, now]);
   const ready = quote.ok ? quote : null;
-  const findings = walletAccount ? evaluateOpening({ account, long, short, hasPendingExecution: !!pending }) : [];
+  const findings = walletAccount ? evaluateOpening({
+    account, long, short, hasPendingExecution: !!pending, traderState, walletLamports, quote: ready ?? undefined, slippageBps, now,
+  }) : [];
   const blocked = isBlocked(findings);
   const busy = step !== "idle" || !!pending;
   const live_ = canOpen();
-  const label = step === "checking" ? "Checking the trade…" : step === "signing" ? "Approve in your wallet" : step === "sending" ? "Sending to Solana…"
-    : pending ? "Waiting for the last trade" : live_ ? `Buy ${long.symbol}, sell ${short.symbol}` : `Simulate: buy ${long.symbol}, sell ${short.symbol}`;
+  const label = STEP_LABEL[step] ?? (pending ? "Waiting for the last trade" : live_ ? "Review trade" : "Review trade (simulation)");
 
   function open() {
     if (!ready || !walletAccount || !account) return;
@@ -50,10 +60,18 @@ export function TradePanel({ long, short }: { long: MarketDefinition; short: Mar
       short: { symbol: short.symbol, assetId: short.id, lots: String(ready.shortLots), entry: ready.shortFill.avg, lotDecimals: short.lotDecimals },
       openingSignature: "", closingSignatures: [], openedAt: Date.now(),
     };
-    void execute("open", pair, [
+    void review("open", pair, [
       { symbol: long.symbol, assetId: long.id, side: "buy", lots: ready.longLots, limitPrice: ready.longFill.limit, reduceOnly: false },
       { symbol: short.symbol, assetId: short.id, side: "sell", lots: ready.shortLots, limitPrice: ready.shortFill.limit, reduceOnly: false },
-    ]);
+    ], {
+      legs: [
+        { symbol: long.symbol, side: "buy", units: lotsToUnits(ready.longLots, long.lotDecimals), expectedPrice: ready.longFill.avg, limitPrice: ready.longFill.limit, usd: ready.longUsd },
+        { symbol: short.symbol, side: "sell", units: lotsToUnits(ready.shortLots, short.lotDecimals), expectedPrice: ready.shortFill.avg, limitPrice: ready.shortFill.limit, usd: ready.shortUsd },
+      ],
+      grossUsd: ready.grossUsd, feesUsd: ready.feesUsd, fundingPerDayUsd: ready.fundingPerDayUsd,
+      estimatedMarginUsd: estimateInitialMarginUsd([{ usd: ready.longUsd, maxLeverage: long.maxLeverage }, { usd: ready.shortUsd, maxLeverage: short.maxLeverage }]),
+      availableCollateralUsd: traderState?.availableCollateralUsd ?? null,
+    });
   }
 
   return (
@@ -78,7 +96,7 @@ export function TradePanel({ long, short }: { long: MarketDefinition; short: Mar
         </div>
 
         <div className="summary">
-          {!quote.ok ? <Notice>{quote.message}</Notice> : (
+          {openReview ? null : !quote.ok ? <Notice>{quote.message}</Notice> : (
             <dl>
               <div><dt><i className="key key-long" />Buy {long.symbol}</dt><dd>{units(lotsToUnits(quote.longLots, long.lotDecimals))} {long.symbol} at about {price(quote.longFill.avg)}<small>{usd(quote.longUsd)}, no higher than {price(quote.longFill.limit)}</small></dd></div>
               <div><dt><i className="key key-short" />Sell {short.symbol}</dt><dd>{units(lotsToUnits(quote.shortLots, short.lotDecimals))} {short.symbol} at about {price(quote.shortFill.avg)}<small>{usd(quote.shortUsd)}, no lower than {price(quote.shortFill.limit)}</small></dd></div>
@@ -87,12 +105,12 @@ export function TradePanel({ long, short }: { long: MarketDefinition; short: Mar
             </dl>
           )}
 
-          {findings.filter((f) => f.code !== "TRADING_PAUSED").map((f) => (
+          {findings.filter((f) => f.code !== "TRADING_PAUSED").map((f, i) => (
             f.code === "ACCOUNT_NOT_FOUND"
-              ? <Notice key={f.code}>{f.message} Set one up and add collateral at <a href="https://phoenix.trade" target="_blank" rel="noreferrer">phoenix.trade</a>, then come back.</Notice>
+              ? <Notice key={i}>{f.message} Set one up and add collateral at <a href="https://phoenix.trade" target="_blank" rel="noreferrer">phoenix.trade</a>, then come back.</Notice>
               : f.code === "INSUFFICIENT_COLLATERAL"
-                ? <Notice key={f.code} tone="warning">{f.message} Add some at <a href="https://phoenix.trade" target="_blank" rel="noreferrer">phoenix.trade</a> before trading.</Notice>
-                : <Notice key={f.code} tone={f.severity === "warning" ? "warning" : "info"}>{f.message}</Notice>
+                ? <Notice key={i} tone="warning">{f.message} Add some at <a href="https://phoenix.trade" target="_blank" rel="noreferrer">phoenix.trade</a> before trading.</Notice>
+                : <Notice key={i} tone={f.severity === "warning" ? "warning" : "info"}>{f.message}</Notice>
           ))}
           {account && account.collateralUsd > 0 && <p className="collateral">USDC collateral in Phoenix: {usd(account.collateralUsd)}</p>}
 
@@ -102,12 +120,14 @@ export function TradePanel({ long, short }: { long: MarketDefinition; short: Mar
                 <button key={w.name} className="primary" onClick={() => connectTo(w)}><img src={w.icon} alt="" width={20} height={20} />Connect {w.name}</button>
               )) : <Notice>No Solana wallet found. On a computer, install Phantom or Solflare. On a phone, open this page in your wallet app's browser.</Notice>}
             </div>
+          ) : openReview ? (
+            <TradeReview review={openReview} live={live_} busy={step !== "reviewing"} onConfirm={() => void confirm()} onCancel={cancel} onRefresh={open} />
           ) : (
             <button className="primary go" disabled={!ready || blocked || busy} onClick={open} aria-busy={step !== "idle"}>{label}</button>
           )}
           {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
           {pairCount > 0 && <p className="fine"><Link to="/portfolio">View your {pairCount === 1 ? "pair" : `${pairCount} pairs`} in Portfolio</Link></p>}
-          <p className="fine">Before your wallet opens, the app simulates the trade. Phoenix then fills both sides together or neither. Each side can still be liquidated on its own later.</p>
+          {!openReview && <p className="fine">Reviewing simulates the exact trade first; your wallet opens only after you confirm. Phoenix fills both sides together or neither. Each side can still be liquidated on its own later.</p>}
         </div>
       </div>
     </section>

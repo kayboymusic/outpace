@@ -64,9 +64,18 @@ export interface OrderIntent {
 export interface ExpectedPositionChange { assetId: string; deltaLots: bigint }
 
 export interface PreparedTrade {
+  /** Exactly the bytes the wallet is asked to sign. */
   transaction: Uint8Array;
   lastValidBlockHeight: number;
   unitsConsumed: number;
+  /** Compute limit written into the transaction, and the most it can cost in network fees. */
+  computeUnits: number;
+  maxNetworkFeeLamports: number;
+  /** Positions read just before simulation, and the exact positions the trade should leave in its markets. */
+  before: Positions;
+  expectedPositions: Map<string, bigint>;
+  traderAddress: string;
+  preparedAt: number;
 }
 
 export interface TrackedLeg { symbol: string; assetId: string; lots: string; entry: number; lotDecimals: number }
@@ -93,6 +102,8 @@ export interface PendingExecution {
   lastValidBlockHeight: number;
   pair: PairRecord;
   sentAt: number;
+  /** Positions this trade should leave, per asset ID, checked after confirmation (EXEC-10). Lots as decimal strings. */
+  expectedPositions?: [assetId: string, lots: string][];
 }
 
 export interface RiskFinding {

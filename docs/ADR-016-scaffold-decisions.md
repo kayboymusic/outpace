@@ -49,3 +49,16 @@ replaced in the tradable set by QQQ/SPY and MSTR/BTC. Supporting isolated subacc
 | Ranges 1H/24H/7D/30D | 1D/7D/30D | Unchanged from the prototype for now |
 | Trading enabled in production after validation | Off everywhere unless `VITE_TRADING_MODE=enabled` | Safest default; the flag is the kill switch |
 | Lot decimals | May be negative | PUMP, kBONK, kPEPE and kSHIB use lots of 100 units |
+
+## 6. Trading step (added 2 December 2026)
+
+| Topic | Decision | Reason |
+|---|---|---|
+| Wallet changes the transaction | If the signed message differs from the reviewed one, the wallet's version is simulated again with the same position checks; it is sent only if they pass | The spec asks for an exact match (EXEC-06). Some wallets add their own guard instructions; refusing outright could block those wallets, while re-checking still guarantees the reviewed outcome |
+| Insufficient collateral (RISK-009) | Warning from an estimate (notional ÷ first-tier max leverage); simulation blocks | Phoenix's margin rules are richer than the estimate; the program's own check (error 20481) is authoritative and runs before the wallet opens |
+| Invite gating | Not checked before trading | Phoenix reports `gated: true`, but traders with existing accounts show `whitelisted: false` and trade normally: the gate applies to creating an account, which this app doesn't do |
+| Access (RISK-019) | Phoenix's per-account capabilities (`placeMarketOrder`, `riskIncreasingTrade`, `riskReducingTrade`) from `GET /v1/trader/state/{authority}` | Public, account-specific and maintained by Phoenix |
+| Resting orders (RISK-008) | Blocked when `limitOrderMargin > 0` in either market | Trader state has no order list; margin held by limit orders shows they exist |
+| Cross-tab protection | Web Locks per trading account, plus a fresh read of the saved pending trade inside the lock, plus `storage` events to refresh other tabs | Spec §11.3; another device is still outside this protection |
+| Funding warning | Above 0.05% of gross exposure per day (about 18% a year) | No threshold in the spec |
+| Price-impact warning | Above half the chosen price limit | No threshold in the spec |

@@ -5,8 +5,8 @@ import type { AccountReader } from "../../infrastructure/phoenix/account-adapter
 import type { PhoenixGateway } from "../../infrastructure/phoenix/client";
 import { buildFullFillOrder } from "../../infrastructure/phoenix/order-adapter";
 import type { Rpc } from "../../infrastructure/solana/rpc-adapter";
-import { compileTransaction } from "../../infrastructure/solana/transaction-builder";
-import { simulateAndVerify } from "../simulation";
+import { compileTransaction, networkFeeLamports } from "../../infrastructure/solana/transaction-builder";
+import { expectedChanges, simulateAndVerify } from "../simulation";
 
 /**
  * Build both orders into one transaction, simulate it, and verify the resulting positions (spec §11.1 steps 1–6).
@@ -29,7 +29,13 @@ export function createTradePreparer(deps: { phoenix: PhoenixGateway; accounts: A
     // Simulate with the maximum budget to measure real use, then size the final limit from it.
     const { unitsConsumed } = await simulateAndVerify({ rpc: deps.rpc, transaction: build(policy.maxComputeUnits), traderAddress: before.tradingAccountAddress, before: before.positions, orders });
     const units = Math.min(policy.maxComputeUnits, Math.ceil(unitsConsumed * policy.computeMargin));
-    return { transaction: build(units), lastValidBlockHeight: bh.lastValidBlockHeight, unitsConsumed };
+    const expected = new Map<string, bigint>();
+    for (const [id, delta] of expectedChanges(orders)) expected.set(id, (before.positions.get(id) ?? 0n) + delta);
+    return {
+      transaction: build(units), lastValidBlockHeight: bh.lastValidBlockHeight, unitsConsumed, computeUnits: units,
+      maxNetworkFeeLamports: networkFeeLamports(units, policy.priorityFeeMicroLamports),
+      before: before.positions, expectedPositions: expected, traderAddress: before.tradingAccountAddress, preparedAt: Date.now(),
+    };
   }
 
   return { prepare };
