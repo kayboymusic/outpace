@@ -4,5 +4,5 @@
     "jsx": "react-jsx", "strict": true, "noUnusedLocals": true, "noUnusedParameters": true, "skipLibCheck": true,
     "noEmit": true, "types": ["node", "vite/client"], "allowImportingTsExtensions": true
   },
-  "include": ["src", "server", "api", "test", "vite.config.ts"]
+  "include": ["src", "server", "api", "tests", "vite.config.ts", "playwright.config.ts"]
 }

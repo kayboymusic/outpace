@@ -1,0 +1,115 @@
+import { useMemo, useState } from "react";
+import { Link } from "react-router";
+import { canOpen } from "../../config/feature-flags";
+import { maxNotionalPerLegUsd, RISK_POLICY } from "../../config/risk-policy";
+import type { MarketDefinition, PairRecord } from "../../domain/contracts";
+import { NETWORK } from "../../config/environment";
+import { useLiveMarkets } from "../../hooks/useLiveMarkets";
+import { useNow } from "../../hooks/useNow";
+import { useTradeExecution } from "../../hooks/useTradeExecution";
+import { useTradingAccount } from "../../hooks/useTradingAccount";
+import { useWalletSession } from "../../hooks/useWalletSession";
+import { price, units, usd } from "../../shared/format";
+import { evaluateOpening, isBlocked } from "../../systems/risk-management";
+import { lotsToUnits, quoteOpen } from "../../systems/trade-quote";
+import { useExecutionStore } from "../../stores/executionStore";
+import { usePortfolioStore } from "../../stores/portfolioStore";
+import { Notice } from "../ui/Notice";
+
+/** Size, price limit, live quote and the one button that opens the pair (spec §5.3–5.4). */
+export function TradePanel({ long, short }: { long: MarketDefinition; short: MarketDefinition }) {
+  const [amount, setAmount] = useState("100");
+  const [slippageBps, setSlippageBps] = useState<number>(RISK_POLICY.defaultSlippageBps);
+  const live = useLiveMarkets([long.symbol, short.symbol], [long.symbol, short.symbol]);
+  const now = useNow();
+  const { wallets, account: walletAccount, connectTo } = useWalletSession();
+  const { account } = useTradingAccount();
+  const pending = usePortfolioStore((s) => s.pending);
+  const pairCount = usePortfolioStore((s) => s.pairs.length);
+  const { step, notice } = useExecutionStore();
+  const execute = useTradeExecution();
+
+  const quote = useMemo(() => quoteOpen({
+    long, short, longBook: live.books[long.symbol], shortBook: live.books[short.symbol],
+    longFundingYear: live.stats[long.symbol]?.fundingYear, shortFundingYear: live.stats[short.symbol]?.fundingYear,
+    notionalPerLegUsd: Number(amount), slippageBps, feed: live, now,
+  }), [long, short, live, amount, slippageBps, now]);
+  const ready = quote.ok ? quote : null;
+  const findings = walletAccount ? evaluateOpening({ account, long, short, hasPendingExecution: !!pending }) : [];
+  const blocked = isBlocked(findings);
+  const busy = step !== "idle" || !!pending;
+  const live_ = canOpen();
+  const label = step === "checking" ? "Checking the trade…" : step === "signing" ? "Approve in your wallet" : step === "sending" ? "Sending to Solana…"
+    : pending ? "Waiting for the last trade" : live_ ? `Buy ${long.symbol}, sell ${short.symbol}` : `Simulate: buy ${long.symbol}, sell ${short.symbol}`;
+
+  function open() {
+    if (!ready || !walletAccount || !account) return;
+    const pair: PairRecord = {
+      schemaVersion: 1, id: crypto.randomUUID(), network: NETWORK, walletAddress: walletAccount.address, accountAddress: account.tradingAccountAddress,
+      long: { symbol: long.symbol, assetId: long.id, lots: String(ready.longLots), entry: ready.longFill.avg, lotDecimals: long.lotDecimals },
+      short: { symbol: short.symbol, assetId: short.id, lots: String(ready.shortLots), entry: ready.shortFill.avg, lotDecimals: short.lotDecimals },
+      openingSignature: "", closingSignatures: [], openedAt: Date.now(),
+    };
+    void execute("open", pair, [
+      { symbol: long.symbol, assetId: long.id, side: "buy", lots: ready.longLots, limitPrice: ready.longFill.limit, reduceOnly: false },
+      { symbol: short.symbol, assetId: short.id, side: "sell", lots: ready.shortLots, limitPrice: ready.shortFill.limit, reduceOnly: false },
+    ]);
+  }
+
+  return (
+    <section className="ticket" aria-labelledby="ticket-title">
+      <h2 id="ticket-title">Your trade</h2>
+      <div className="ticket-grid">
+        <div className="inputs">
+          <label className="field">
+            <span>Amount on each side</span>
+            <span className="money"><span aria-hidden="true">$</span>
+              <input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^0-9.]/g, ""))} aria-describedby="amount-help" />
+            </span>
+            <small id="amount-help">From {usd(RISK_POLICY.minNotionalPerLegUsd, 0)} to {usd(maxNotionalPerLegUsd(), 0)} while this app is in beta. Your total exposure is twice this.</small>
+          </label>
+          <fieldset className="field">
+            <legend>Price limit</legend>
+            <div className="segmented">
+              {RISK_POLICY.slippageChoicesBps.map((b) => <button key={b} type="button" aria-pressed={slippageBps === b} onClick={() => setSlippageBps(b)}>{(b / 100).toFixed(b < 50 ? 2 : 1)}%</button>)}
+            </div>
+            <small>If either side would fill at a worse price than this, nothing is traded.</small>
+          </fieldset>
+        </div>
+
+        <div className="summary">
+          {!quote.ok ? <Notice>{quote.message}</Notice> : (
+            <dl>
+              <div><dt><i className="key key-long" />Buy {long.symbol}</dt><dd>{units(lotsToUnits(quote.longLots, long.lotDecimals))} {long.symbol} at about {price(quote.longFill.avg)}<small>{usd(quote.longUsd)}, no higher than {price(quote.longFill.limit)}</small></dd></div>
+              <div><dt><i className="key key-short" />Sell {short.symbol}</dt><dd>{units(lotsToUnits(quote.shortLots, short.lotDecimals))} {short.symbol} at about {price(quote.shortFill.avg)}<small>{usd(quote.shortUsd)}, no lower than {price(quote.shortFill.limit)}</small></dd></div>
+              <div><dt>Trading fees to open</dt><dd>{usd(quote.feesUsd)}<small>About the same again to close</small></dd></div>
+              <div><dt>Funding</dt><dd>{quote.fundingPerDayUsd === null ? (live.stats[long.symbol] && live.stats[short.symbol] ? "Unavailable" : "Loading…") : Math.abs(quote.fundingPerDayUsd) < 0.005 ? "About $0.00 a day" : quote.fundingPerDayUsd > 0 ? `You pay about ${usd(quote.fundingPerDayUsd)} a day` : `You receive about ${usd(-quote.fundingPerDayUsd)} a day`}<small>Estimate at today's rates, which change every hour</small></dd></div>
+            </dl>
+          )}
+
+          {findings.filter((f) => f.code !== "TRADING_PAUSED").map((f) => (
+            f.code === "ACCOUNT_NOT_FOUND"
+              ? <Notice key={f.code}>{f.message} Set one up and add collateral at <a href="https://phoenix.trade" target="_blank" rel="noreferrer">phoenix.trade</a>, then come back.</Notice>
+              : f.code === "INSUFFICIENT_COLLATERAL"
+                ? <Notice key={f.code} tone="warning">{f.message} Add some at <a href="https://phoenix.trade" target="_blank" rel="noreferrer">phoenix.trade</a> before trading.</Notice>
+                : <Notice key={f.code} tone={f.severity === "warning" ? "warning" : "info"}>{f.message}</Notice>
+          ))}
+          {account && account.collateralUsd > 0 && <p className="collateral">USDC collateral in Phoenix: {usd(account.collateralUsd)}</p>}
+
+          {!walletAccount ? (
+            <div className="connect">
+              {wallets.length ? wallets.map((w) => (
+                <button key={w.name} className="primary" onClick={() => connectTo(w)}><img src={w.icon} alt="" width={20} height={20} />Connect {w.name}</button>
+              )) : <Notice>No Solana wallet found. On a computer, install Phantom or Solflare. On a phone, open this page in your wallet app's browser.</Notice>}
+            </div>
+          ) : (
+            <button className="primary go" disabled={!ready || blocked || busy} onClick={open} aria-busy={step !== "idle"}>{label}</button>
+          )}
+          {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
+          {pairCount > 0 && <p className="fine"><Link to="/portfolio">View your {pairCount === 1 ? "pair" : `${pairCount} pairs`} in Portfolio</Link></p>}
+          <p className="fine">Before your wallet opens, the app simulates the trade. Phoenix then fills both sides together or neither. Each side can still be liquidated on its own later.</p>
+        </div>
+      </div>
+    </section>
+  );
+}

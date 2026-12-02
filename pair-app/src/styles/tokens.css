@@ -1,0 +1,35 @@
+/*
+ * Design tokens (spec §6). Blue marks the market you buy (long) and orange the market you sell (short);
+ * they never mean "price up" or "price down". Both pass the colour-blind and 3:1 contrast checks on both canvases.
+ * Dark mode uses a lighter blue for link text and focus rings, which need 4.5:1.
+ */
+:root {
+  --canvas: #F4F6F9; --surface: #FFFFFF; --ink: #172033; --ink-2: #4A5570; --line: #DCE2EB; --line-strong: #B9C2D0;
+  --long: #2563EB; --short: #C65D13; --link: #1D4ED8;
+  --wash-long: rgb(37 99 235 / 0.11); --wash-short: rgb(198 93 19 / 0.12);
+  --error-bg: #FDECEA; --error-ink: #8A1C12; --done-bg: #E7F4EC; --done-ink: #14532D;
+  --warning-bg: #FDF3E2; --warning-ink: #7A3E06; --info-bg: #EAEFF6;
+  --primary: #172033; --on-primary: #FFFFFF;
+  --radius-input: 8px; --radius-card: 12px; --radius-modal: 16px;
+  --space: 4px; --touch: 44px; --max-width: 1440px; --content-width: 1120px;
+  --font: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #0B1220; --surface: #151E2D; --ink: #F1F5F9; --ink-2: #A3AEC2; --line: #26324A; --line-strong: #3B4A68;
+    --link: #7AA2F7; --wash-long: rgb(37 99 235 / 0.2); --wash-short: rgb(198 93 19 / 0.2);
+    --error-bg: #3A1D22; --error-ink: #FFB4A9; --done-bg: #13302A; --done-ink: #A7E3C1;
+    --warning-bg: #352614; --warning-ink: #F6C98B; --info-bg: #1C2740;
+    --primary: #F1F5F9; --on-primary: #0B1220;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --canvas: #0B1220; --surface: #151E2D; --ink: #F1F5F9; --ink-2: #A3AEC2; --line: #26324A; --line-strong: #3B4A68;
+  --link: #7AA2F7; --wash-long: rgb(37 99 235 / 0.2); --wash-short: rgb(198 93 19 / 0.2);
+  --error-bg: #3A1D22; --error-ink: #FFB4A9; --done-bg: #13302A; --done-ink: #A7E3C1;
+  --warning-bg: #352614; --warning-ink: #F6C98B; --info-bg: #1C2740;
+  --primary: #F1F5F9; --on-primary: #0B1220;
+  color-scheme: dark;
+}

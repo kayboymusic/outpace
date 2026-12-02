@@ -1,0 +1,2881 @@
+{
+ "capturedAt": "2026-12-02",
+ "source": "GET https://perp-api.phoenix.trade/v1/view/exchange/markets (trimmed)",
+ "markets": [
+  {
+   "symbol": "FARTCOIN",
+   "assetId": 16,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Fartcoin",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "ORCL",
+   "assetId": 77,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Oracle Corporation",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "MSTR",
+   "assetId": 54,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Strategy",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "META",
+   "assetId": 49,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 20.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Meta",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "AMAT",
+   "assetId": 62,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Applied Materials",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "EURUSD",
+   "assetId": 65641,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 1,
+   "tickSize": 1,
+   "takerFee": 3.5e-05,
+   "makerFee": 5e-06,
+   "leverageTiers": [
+    {
+     "maxLeverage": 100.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Euro",
+    "assetClass": null,
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "SUI",
+   "assetId": 9,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Sui",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "MORPHO",
+   "assetId": 34,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 1,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Morpho",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "PANW",
+   "assetId": 108,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Palo Alto Networks Inc",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "MSFT",
+   "assetId": 48,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 20.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Microsoft",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "CRV",
+   "assetId": 67,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Curve DAO",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "PONS",
+   "assetId": 80,
+   "marketStatus": "active",
+   "isolatedOnly": true,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 3.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Pons",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "CSCO",
+   "assetId": 109,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Cisco Systems",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "DOGE",
+   "assetId": 7,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 1,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Dogecoin",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "RAY",
+   "assetId": 90,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 1,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Raydium",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "LLY",
+   "assetId": 75,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 4,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Eli Lilly and Company",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "ANT",
+   "assetId": 110,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 20.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Anthropic",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "INTC",
+   "assetId": 46,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Intel",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "UNI",
+   "assetId": 82,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 1,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Uniswap",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "SKHY",
+   "assetId": 56,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "SK hynix",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "ETH",
+   "assetId": 2,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 25.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Ethereum",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "GBPUSD",
+   "assetId": 65642,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 1,
+   "tickSize": 1,
+   "takerFee": 3.5e-05,
+   "makerFee": 5e-06,
+   "leverageTiers": [
+    {
+     "maxLeverage": 100.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Pound Sterling",
+    "assetClass": null,
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "FIL",
+   "assetId": 85,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 1,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Filecoin",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "MEGA",
+   "assetId": 19,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "MegaETH",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "ADA",
+   "assetId": 36,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Cardano",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "AMZN",
+   "assetId": 50,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 20.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Amazon",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "NEAR",
+   "assetId": 14,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "NEAR Protocol",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "TAO",
+   "assetId": 11,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Bittensor",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "KLAC",
+   "assetId": 100,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "KLA Corporation",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "CBRS",
+   "assetId": 61,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Cerebras",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "FET",
+   "assetId": 35,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Artificial Superintelligence Alliance",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "NET",
+   "assetId": 72,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Cloudflare",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "AERO",
+   "assetId": 101,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 3.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Aerodrome Finance",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "GOLD",
+   "assetId": 65556,
+   "marketStatus": "active",
+   "isolatedOnly": true,
+   "baseLotsDecimals": 3,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 25.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Gold",
+    "assetClass": "commodities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-02T22:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "MON",
+   "assetId": 13,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 1,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Monad",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "SILVER",
+   "assetId": 131099,
+   "marketStatus": "active",
+   "isolatedOnly": true,
+   "baseLotsDecimals": 2,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 25.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Silver",
+    "assetClass": "commodities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-02T22:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "TLT",
+   "assetId": 94,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 20.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "20+ Year Treasury Bond ETF (Derivatives)",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "kBONK",
+   "assetId": 87,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": -2,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Bonk",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "COIN",
+   "assetId": 51,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Coinbase",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "AVGO",
+   "assetId": 66,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Broadcom",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "TXN",
+   "assetId": 65633,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Texas Instruments",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "ENA",
+   "assetId": 17,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Ethena",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "LTC",
+   "assetId": 86,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Litecoin",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "SKR",
+   "assetId": 5,
+   "marketStatus": "active",
+   "isolatedOnly": true,
+   "baseLotsDecimals": 0,
+   "tickSize": 1,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 3.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Seeker",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "OPEN",
+   "assetId": 93,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 1,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Opendoor",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "IBM",
+   "assetId": 95,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "International Business Machines",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "AAVE",
+   "assetId": 8,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Aave",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "JUP",
+   "assetId": 25,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Jupiter",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "JTO",
+   "assetId": 22,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 1,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Jito",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "MET",
+   "assetId": 29,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Meteora",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "ARM",
+   "assetId": 60,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "ARM",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "CRWV",
+   "assetId": 47,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "CoreWeave",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "BABA",
+   "assetId": 65,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Alibaba",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "XPL",
+   "assetId": 15,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Plasma",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "DRV",
+   "assetId": 102,
+   "marketStatus": "active",
+   "isolatedOnly": true,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 3.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Derive",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "TSM",
+   "assetId": 57,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "TSMC",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "AMD",
+   "assetId": 45,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "AMD",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "VVV",
+   "assetId": 24,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Venice Token",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "ONDO",
+   "assetId": 31,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Ondo",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "HOOD",
+   "assetId": 53,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Robinhood",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "BTC",
+   "assetId": 1,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 4,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 40.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Bitcoin",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "kPEPE",
+   "assetId": 89,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": -2,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Pepe",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "ZRO",
+   "assetId": 92,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 1,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "LayerZero",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "PEARL",
+   "assetId": 65634,
+   "marketStatus": "active",
+   "isolatedOnly": true,
+   "baseLotsDecimals": 1,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 3.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Pearl",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "SHAZ",
+   "assetId": 111,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "SharonAI Holdings Inc",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "MU",
+   "assetId": 44,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 4,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 15.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Micron",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "MRVL",
+   "assetId": 70,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Marvell Technology, Inc.",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "MRNA",
+   "assetId": 74,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Moderna",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "ORCA",
+   "assetId": 96,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 1,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Orca",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "PUMP",
+   "assetId": 26,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": -2,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Pump.fun",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "SPCX",
+   "assetId": 41,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 15.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "SpaceX",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "CRWD",
+   "assetId": 69,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "CrowdStrike Holdings",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "USDJPY",
+   "assetId": 65643,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 1,
+   "takerFee": 3.5e-05,
+   "makerFee": 5e-06,
+   "leverageTiers": [
+    {
+     "maxLeverage": 100.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Yen",
+    "assetClass": null,
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "BP",
+   "assetId": 65627,
+   "marketStatus": "active",
+   "isolatedOnly": true,
+   "baseLotsDecimals": 1,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Backpack",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "LIT",
+   "assetId": 12,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 1,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Lighter",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "GOOGL",
+   "assetId": 43,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 20.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Google",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "AAPL",
+   "assetId": 40,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 20.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Apple",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "ASML",
+   "assetId": 58,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 4,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "ASML",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "LINK",
+   "assetId": 68,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 1,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Chainlink",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "SNOW",
+   "assetId": 114,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Snowflake",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "TSLA",
+   "assetId": 42,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 20.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Tesla",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "SPY",
+   "assetId": 78,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 20.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": null,
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "CRDO",
+   "assetId": 112,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Credo",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "TRX",
+   "assetId": 38,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Tron",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "NFLX",
+   "assetId": 73,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Netflix",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "BNB",
+   "assetId": 6,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "BNB",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "kSHIB",
+   "assetId": 88,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": -2,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Shiba Inu",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "AVAX",
+   "assetId": 83,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Avalanche",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "NBIS",
+   "assetId": 63,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Nebius",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "ZEC",
+   "assetId": 10,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Zcash",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "NVDA",
+   "assetId": 39,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 20.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "NVIDIA",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "COPPER",
+   "assetId": 131100,
+   "marketStatus": "active",
+   "isolatedOnly": true,
+   "baseLotsDecimals": 1,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 20.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Copper",
+    "assetClass": "commodities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-02T22:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "SOXL",
+   "assetId": 115,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Direxion Daily Semiconductor",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "WLD",
+   "assetId": 30,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Worldcoin",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "SOL",
+   "assetId": 0,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 25.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Solana",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "WTIOIL",
+   "assetId": 21,
+   "marketStatus": "active",
+   "isolatedOnly": true,
+   "baseLotsDecimals": 2,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 20.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "West Texas Intermediate",
+    "assetClass": "commodities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-02T22:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "ORE",
+   "assetId": 103,
+   "marketStatus": "active",
+   "isolatedOnly": true,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 3.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Ore",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "IREN",
+   "assetId": 71,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "IREN Limited",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "SNDK",
+   "assetId": 131095,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 100,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 15.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Sandisk",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "CRM",
+   "assetId": 113,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Salesforce",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "HYPE",
+   "assetId": 4,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Hyperliquid",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "QCOM",
+   "assetId": 59,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Qualcomm",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "ARB",
+   "assetId": 84,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 15.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Arbitrum",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "DELL",
+   "assetId": 76,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Dell Technologies",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "ANSEM",
+   "assetId": 55,
+   "marketStatus": "active",
+   "isolatedOnly": true,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 3.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "ANSEM",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "QQQ",
+   "assetId": 79,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 20.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "QQQ",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "CHIP",
+   "assetId": 18,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "USD.AI",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "XLM",
+   "assetId": 37,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Stellar",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "XRP",
+   "assetId": 3,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 15.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Ripple",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "METADAO",
+   "assetId": 104,
+   "marketStatus": "active",
+   "isolatedOnly": true,
+   "baseLotsDecimals": 1,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 3.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "MetaDAO",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "CRCL",
+   "assetId": 52,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 2,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Circle Internet Group",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  },
+  {
+   "symbol": "STONK",
+   "assetId": 81,
+   "marketStatus": "active",
+   "isolatedOnly": true,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 3.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "STONK",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "RENDER",
+   "assetId": 32,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 1,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Render",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "VIRTUAL",
+   "assetId": 33,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 0,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 5.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Virtuals Protocol",
+    "assetClass": "crypto",
+    "calendar": {
+     "nextMarketTransitionUtc": null
+    }
+   }
+  },
+  {
+   "symbol": "PLTR",
+   "assetId": 64,
+   "marketStatus": "active",
+   "isolatedOnly": false,
+   "baseLotsDecimals": 3,
+   "tickSize": 10,
+   "takerFee": 0.00035,
+   "makerFee": 5e-05,
+   "leverageTiers": [
+    {
+     "maxLeverage": 10.0
+    }
+   ],
+   "commodityMetadata": {
+    "isAfterHours": false
+   },
+   "metadata": {
+    "name": "Palantir",
+    "assetClass": "equities",
+    "calendar": {
+     "nextMarketTransitionUtc": "2026-12-05T01:00:00Z"
+    }
+   }
+  }
+ ]
+}
