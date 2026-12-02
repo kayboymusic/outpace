@@ -10,6 +10,7 @@ export const PairRecordSchema = z.object({
   walletAddress: z.string().min(1), accountAddress: z.string().min(1),
   long: Leg, short: Leg,
   openingSignature: z.string(), closingSignatures: z.array(z.string()), openedAt: z.number(),
+  closedAt: z.number().optional(), closedBy: z.enum(["outpace", "external"]).optional(),
 });
 
 export const PendingExecutionSchema = z.object({

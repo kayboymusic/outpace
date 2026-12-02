@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { closeLegs, overlapping, pairState, type PairState } from "../../src/systems/portfolio";
+import { closeLegs, overlapping, pairState, type LegState as PairState } from "../../src/systems/portfolio";
 import { expectedChanges, matchesExpected } from "../../src/systems/simulation";
 import { fundingPerDay, pairPnlUsd } from "../../src/systems/pair-analytics";
 import { pair, pos } from "./helpers";

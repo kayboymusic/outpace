@@ -92,6 +92,12 @@ export interface PairRecord {
   openingSignature: string;
   closingSignatures: string[];
   openedAt: number;
+  /**
+   * Set once the chain has shown both legs flat. After that the pair is history: later positions in the same
+   * markets belong to something else and are never attributed to it (so Outpace can't close them by mistake).
+   */
+  closedAt?: number;
+  closedBy?: "outpace" | "external";
 }
 
 /** A signed transaction whose outcome is not known yet. Saved before it is sent, so a reload can resume it. */

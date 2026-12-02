@@ -62,3 +62,14 @@ replaced in the tradable set by QQQ/SPY and MSTR/BTC. Supporting isolated subacc
 | Cross-tab protection | Web Locks per trading account, plus a fresh read of the saved pending trade inside the lock, plus `storage` events to refresh other tabs | Spec §11.3; another device is still outside this protection |
 | Funding warning | Above 0.05% of gross exposure per day (about 18% a year) | No threshold in the spec |
 | Price-impact warning | Above half the chosen price limit | No threshold in the spec |
+
+## 7. Portfolio step (added 2 December 2026)
+
+| Topic | Decision | Reason |
+|---|---|---|
+| Pair states | All nine spec states except `failed` and `pending_open` as saved pairs: a failed opening never creates a pair, and an unconfirmed opening is shown from the pending trade itself | A pair is saved only after Solana confirms it |
+| Closed pairs stay closed | `closedAt` is saved once the chain shows both legs flat (or right after a verified close) | Without it, a later position in the same market, opened elsewhere, made an old pair look "one side only", and Outpace would have offered to close that unrelated position |
+| Shared markets (INV-06) | The later of two active pairs using the same market is flagged as changed and can't be closed from Outpace | The positions can't be told apart, so no attribution is safer than a guess |
+| Entry prices | Phoenix's own `entryPriceUsd` when its position is exactly this pair's size, else the review's estimate | Exchange accounting is authoritative (spec §9.3) |
+| Funding in the portfolio | Not shown yet | Phoenix's docs give funding as signed quote lots but don't say which sign means paid; a wrong sign would turn a cost into income |
+| Realized P&L in history | Not shown; history links to the opening and closing transactions | Needs Phoenix's trade history API, which is P1 |

@@ -47,6 +47,12 @@ function useFinish() {
       else setPairs(pairs.map((x) => (x.id === p.pair.id ? { ...x, closingSignatures: [...x.closingSignatures, p.signature] } : x)));
       setStep("verifying");
       const check = await reconcile(p);
+      // A verified close that left both markets flat makes the pair history immediately (see PairRecord.closedAt).
+      const flat = [...parseExpected(p.expectedPositions).values()].every((v) => v === 0n);
+      if (p.kind === "close" && check === "verified" && flat) {
+        const st = usePortfolioStore.getState();
+        st.setPairs(st.pairs.map((x) => (x.id === p.pair.id ? { ...x, closedAt: Date.now(), closedBy: "outpace" as const } : x)));
+      }
       const done = p.kind === "open" ? `Pair opened: bought ${p.pair.long.symbol}, sold ${p.pair.short.symbol}.` : `Closed ${name}.`;
       setNotice(check === "mismatch"
         ? { tone: "warning", text: `Solana confirmed the trade, but your positions don't match what was expected. Check ${name} in Portfolio before trading again.` }

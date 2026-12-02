@@ -17,12 +17,15 @@ export interface TraderState {
   riskTier: string;
   /** Per symbol: margin held by resting limit orders (> 0 means orders are resting), and liquidation price if known. */
   markets: Map<string, { limitOrderMarginUsd: number; liquidationPrice: number | null }>;
+  /** Per symbol: Phoenix's own record of each open position, including the actual average entry price. */
+  positions: Map<string, { lots: bigint; entryPriceUsd: number }>;
 }
 
 const Amount = z.object({ value: z.union([z.number(), z.string()]), decimals: z.number().int() }).loose();
 const usdOf = (a: z.infer<typeof Amount> | undefined) => (a ? Number(a.value) / 10 ** a.decimals : 0);
 const Capability = z.object({ immediate: z.boolean() }).loose();
 const MarketMargin = z.object({ limitOrderMargin: Amount.optional(), liquidationPrice: z.unknown().optional() }).loose();
+const Position = z.object({ symbol: z.string(), basePositionLots: z.string().regex(/^-?\d+$/), entryPriceUsd: z.string() }).loose();
 const Snapshot = z.object({
   snapshot: z.object({
     capabilities: z.object({
@@ -30,6 +33,7 @@ const Snapshot = z.object({
     }).loose(),
     subaccounts: z.array(z.object({
       subaccountIndex: z.number(),
+      positions: z.array(Position).optional(),
       margin: z.object({
         effectiveCollateral: Amount, initialMargin: Amount, riskState: z.string(), riskTier: z.string(),
         positions: z.record(z.string(), MarketMargin).optional(),
@@ -60,6 +64,7 @@ export function normalizeTraderState(raw: unknown): TraderState | null {
     canReduceRisk: caps.riskReducingTrade.immediate,
     effectiveCollateralUsd: effective, initialMarginUsd: initial, availableCollateralUsd: Math.max(0, effective - initial),
     riskState: m.riskState, riskTier: m.riskTier, markets,
+    positions: new Map((cross.positions ?? []).filter((p) => p.basePositionLots !== "0").map((p) => [p.symbol, { lots: BigInt(p.basePositionLots), entryPriceUsd: Number(p.entryPriceUsd) }])),
   };
 }
 

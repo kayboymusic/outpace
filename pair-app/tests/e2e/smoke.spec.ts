@@ -124,3 +124,18 @@ test("a connected wallet without a Phoenix account is told what to do, and nothi
   await expect(page.getByRole("button", { name: /Review trade/ })).toBeDisabled();
   expect(await page.evaluate(() => (window as any).__signRequested ?? false)).toBe(false);
 });
+
+test("portfolio explains when the connected wallet has no Phoenix account", async ({ page }) => {
+  await page.addInitScript(() => {
+    const account = { address: "6X9Fq2JToYAkzVKnBXN3pAVS3UhuVQhXwafWBegqu2Wq", publicKey: new Uint8Array(32), chains: ["solana:mainnet"], features: ["solana:signTransaction"] };
+    const wallet = { version: "1.0.0", name: "Test Wallet", icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8'/%3E%3C/svg%3E", chains: ["solana:mainnet"], accounts: [],
+      features: { "standard:connect": { version: "1.0.0", connect: async () => ({ accounts: [account] }) }, "standard:events": { version: "1.0.0", on: () => () => {} },
+        "solana:signTransaction": { version: "1.0.0", supportedTransactionVersions: [0], signTransaction: async () => { throw new Error("User rejected the request"); } } } };
+    window.addEventListener("wallet-standard:app-ready", (e: any) => e.detail.register(wallet));
+  });
+  await page.goto("/portfolio");
+  await page.getByRole("button", { name: "Connect Test Wallet" }).first().click();
+  await expect(page.getByText(/doesn't have a Phoenix account yet/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Open pairs" })).toBeVisible();
+  await expect(page.getByText("No open pairs from this browser.")).toBeVisible();
+});
