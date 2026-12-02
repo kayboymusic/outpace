@@ -10,6 +10,29 @@ test("matchups load without a wallet", async ({ page }) => {
   await expect(page.getByRole("status").filter({ hasText: "Live trading is off" })).toBeVisible();
 });
 
+test("matchup cards show the last 24 hours", async ({ page }) => {
+  await page.goto("/");
+  const card = page.getByRole("listitem").filter({ has: page.getByRole("link", { name: "Solana vs Ethereum" }) });
+  await expect(card.getByText(/ahead by .* in 24 hours|Level over the last 24 hours/)).toBeVisible({ timeout: 30_000 });
+  await expect(card.getByText(/SOL [+−]\d/)).toBeVisible();
+  await expect(card.locator("svg.sparkline")).toBeVisible();
+});
+
+test("theme filter and search narrow the list and stay in the URL", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("group", { name: "Filter by theme" }).getByRole("button", { name: "Crypto", exact: true }).click();
+  await expect(page).toHaveURL(/theme=Crypto/);
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Crypto"]);
+  await page.getByRole("button", { name: "All", exact: true }).click();
+  await page.getByLabel("Search matchups").fill("apple");
+  await expect(page.getByRole("link", { name: "Apple vs Microsoft" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "NVIDIA vs AMD" })).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByLabel("Search matchups")).toHaveValue("apple");
+  await page.getByLabel("Search matchups").fill("zzz");
+  await expect(page.getByText(/No matchups match "zzz"/)).toBeVisible();
+});
+
 test("a matchup opens the trade page with a live quote", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "NVIDIA vs AMD" }).click();

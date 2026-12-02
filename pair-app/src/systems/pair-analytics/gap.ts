@@ -19,3 +19,22 @@ export function toGapPoints(aligned: AlignedObservation[]): GapPoint[] | null {
     return { timestamp: o.timestamp, longReturnPct, shortReturnPct, gapPercentagePoints: longReturnPct - shortReturnPct };
   });
 }
+
+export interface GapSummary {
+  longReturnPct: number; shortReturnPct: number; gapPercentagePoints: number;
+  /** Which side is ahead at the end of the range; "level" when the gap rounds to zero. */
+  leader: "long" | "short" | "level";
+  from: number; to: number;
+}
+
+/** The headline numbers for a card or caption: each market's change and the gap at the end of the range. */
+export function summarizeGap(points: GapPoint[] | null, levelWithinPp = 0.005): GapSummary | null {
+  if (!points || points.length < 2) return null;
+  const last = points[points.length - 1];
+  const g = last.gapPercentagePoints;
+  return {
+    longReturnPct: last.longReturnPct, shortReturnPct: last.shortReturnPct, gapPercentagePoints: g,
+    leader: Math.abs(g) < levelWithinPp ? "level" : g > 0 ? "long" : "short",
+    from: points[0].timestamp, to: last.timestamp,
+  };
+}

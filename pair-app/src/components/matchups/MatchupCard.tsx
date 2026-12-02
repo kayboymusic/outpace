@@ -1,22 +1,47 @@
 import { Link } from "react-router";
 import type { MatchupView } from "../../systems/discovery";
 import { tradePath } from "../../systems/market-registry";
+import { summarizeGap } from "../../systems/pair-analytics";
+import { gapPoints, signedPct } from "../../shared/format";
+import { usePairHistory } from "../../hooks/usePairHistory";
+import { GapSparkline } from "../charts/GapSparkline";
 
-/** A curated matchup. The 24-hour gap and mini chart are added in the discovery milestone (DISC-03). */
+const Sentence = ({ long, short }: { long: string; short: string }) => (
+  <span className="card-sentence"><b className="sym-long">{long}</b> will beat <b className="sym-short">{short}</b></span>
+);
+
+/** A curated matchup with its last-24-hours gap (DISC-03). The whole card links to the trade page. */
 export function MatchupCard({ view }: { view: MatchupView }) {
   const { pair } = view;
-  const sentence = <span className="card-sentence"><b className="sym-long">{pair.longSymbol}</b> will beat <b className="sym-short">{pair.shortSymbol}</b></span>;
   if (!view.available) return (
     <li className="card unavailable">
-      <h3>{pair.title}</h3>{sentence}
+      <h3>{pair.title}</h3>
+      <Sentence long={pair.longSymbol} short={pair.shortSymbol} />
       <p className="card-desc">{pair.description}</p>
       <p className="card-reason">Not tradable here: {view.reason}</p>
     </li>
   );
   return (
     <li className="card">
-      <h3><Link to={tradePath(pair.longSymbol, pair.shortSymbol)}>{pair.title}</Link></h3>{sentence}
+      <h3><Link to={tradePath(pair.longSymbol, pair.shortSymbol)}>{pair.title}</Link></h3>
+      <Sentence long={pair.longSymbol} short={pair.shortSymbol} />
+      <CardGap long={pair.longSymbol} short={pair.shortSymbol} />
       <p className="card-desc">{pair.description}</p>
     </li>
+  );
+}
+
+function CardGap({ long, short }: { long: string; short: string }) {
+  const history = usePairHistory(long, short, "1D");
+  if (history.status === "loading") return <div className="card-gap"><div className="sparkline-skeleton" aria-hidden="true" /><p className="card-verdict muted">Loading the last 24 hours…</p></div>;
+  const summary = history.status === "ready" ? summarizeGap(history.points) : null;
+  if (!summary || history.status !== "ready" || !history.points) return <div className="card-gap"><p className="card-verdict muted">Price history unavailable right now.</p></div>;
+  const verdict = summary.leader === "level" ? "Level over the last 24 hours"
+    : `${summary.leader === "long" ? long : short} ahead by ${gapPoints(summary.gapPercentagePoints)} in 24 hours`;
+  return (
+    <div className="card-gap">
+      <GapSparkline points={history.points} />
+      <p className="card-verdict"><b>{verdict}</b><span>{long} {signedPct(summary.longReturnPct)}, {short} {signedPct(summary.shortReturnPct)}</span></p>
+    </div>
   );
 }

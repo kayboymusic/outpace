@@ -157,3 +157,17 @@ footer { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 18px;
   .pair-actions button { width: 100%; }
   .top nav { order: 3; flex-basis: 100%; }
 }
+
+/* Discovery */
+.filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0 4px; }
+.search input { min-height: var(--touch); min-width: min(280px, 100%); padding: 8px 12px; border-radius: var(--radius-input); border: 1px solid var(--line-strong); background: var(--surface); }
+.search { flex: 0 1 280px; }
+.card-gap { display: grid; gap: 6px; margin: 4px 0 2px; }
+.sparkline { width: 100%; height: 56px; display: block; overflow: visible; }
+.sparkline .line { stroke-width: 1.75; }
+.sparkline-skeleton { height: 56px; border-radius: var(--radius-input); background: var(--info-bg); }
+.card-verdict { margin: 0; display: grid; gap: 2px; font-size: 0.9375rem; }
+.card-verdict span { color: var(--ink-2); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.empty { padding: 32px 0; color: var(--ink-2); }
+.empty p { margin: 0 0 6px; }
+@media (max-width: 760px) { .search, .search input { flex-basis: 100%; width: 100%; } }
