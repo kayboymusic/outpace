@@ -101,7 +101,7 @@ export function TradePanel({ long, short }: { long: MarketDefinition; short: Mar
               <div><dt><i className="key key-long" />Buy {long.symbol}</dt><dd>{units(lotsToUnits(quote.longLots, long.lotDecimals))} {long.symbol} at about {price(quote.longFill.avg)}<small>{usd(quote.longUsd)}, no higher than {price(quote.longFill.limit)}</small></dd></div>
               <div><dt><i className="key key-short" />Sell {short.symbol}</dt><dd>{units(lotsToUnits(quote.shortLots, short.lotDecimals))} {short.symbol} at about {price(quote.shortFill.avg)}<small>{usd(quote.shortUsd)}, no lower than {price(quote.shortFill.limit)}</small></dd></div>
               <div><dt>Trading fees to open</dt><dd>{usd(quote.feesUsd)}<small>About the same again to close</small></dd></div>
-              <div><dt>Funding</dt><dd>{quote.fundingPerDayUsd === null ? (live.stats[long.symbol] && live.stats[short.symbol] ? "Unavailable" : "Loading…") : Math.abs(quote.fundingPerDayUsd) < 0.005 ? "About $0.00 a day" : quote.fundingPerDayUsd > 0 ? `You pay about ${usd(quote.fundingPerDayUsd)} a day` : `You receive about ${usd(-quote.fundingPerDayUsd)} a day`}<small>Estimate at today's rates, which change every hour</small></dd></div>
+              <div><dt>Funding</dt><dd>{quote.fundingPerDayUsd === null ? (live.stats[long.symbol] && live.stats[short.symbol] ? "Unavailable" : "Loading…") : Math.abs(quote.fundingPerDayUsd) < 0.005 ? "Less than $0.01 a day" : quote.fundingPerDayUsd > 0 ? `You pay about ${usd(quote.fundingPerDayUsd)} a day` : `You receive about ${usd(-quote.fundingPerDayUsd)} a day`}<small>Estimate at today's rates, which change every hour</small></dd></div>
             </dl>
           )}
 

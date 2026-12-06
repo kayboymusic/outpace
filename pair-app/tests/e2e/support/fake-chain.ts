@@ -86,7 +86,12 @@ export async function installWallet(page: Page, address: string, mode: WalletMod
       version: "1.0.0", name: "Test Wallet", icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8'/%3E%3C/svg%3E",
       chains: ["solana:mainnet"], accounts: [],
       features: {
-        "standard:connect": { version: "1.0.0", connect: async () => { wallet.accounts = [w.account]; return { accounts: wallet.accounts }; } },
+        // Like a real wallet: a silent connect only succeeds once this site has been approved.
+        "standard:connect": { version: "1.0.0", connect: async (input?: { silent?: boolean }) => {
+          if (input?.silent && !localStorage.getItem("test-wallet:approved")) return { accounts: [] };
+          localStorage.setItem("test-wallet:approved", "1");
+          wallet.accounts = [w.account]; return { accounts: wallet.accounts };
+        } },
         "standard:events": { version: "1.0.0", on: (_: string, l: (p: unknown) => void) => { listeners.add(l); return () => listeners.delete(l); } },
         "solana:signTransaction": { version: "1.0.0", supportedTransactionVersions: [0], signTransaction: async (...inputs: { transaction: Uint8Array }[]) => {
           w.signs++;

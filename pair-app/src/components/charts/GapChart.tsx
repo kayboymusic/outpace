@@ -58,9 +58,10 @@ export function GapChart({ buy, sell, points, rangeLabel }: Props) {
             <>{fmtTime(h.time)}: {buy} {pct(h.a)}, {sell} {pct(h.b)}, gap {pts(h.a - h.b)}</>}
         </p>
       </figcaption>
+      {/* On narrow screens there's no room for end labels beside the lines, so the latest values sit in the legend. */}
       <div className="legend" aria-hidden="true">
-        <span><i className="key key-long" />{buy}, the market you buy</span>
-        <span><i className="key key-short" />{sell}, the market you sell</span>
+        <span><i className="key key-long" />{buy}, the market you buy{narrow && <b className="legend-value">{pct(last.a)}</b>}</span>
+        <span><i className="key key-short" />{sell}, the market you sell{narrow && <b className="legend-value">{pct(last.b)}</b>}</span>
       </div>
       <div className="chart-box" ref={box}
         tabIndex={0} role="img" aria-roledescription="interactive chart"

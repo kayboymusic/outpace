@@ -11,6 +11,8 @@ export const keys = {
   legacyPairs: (wallet: string) => `outpace:v1:pairs:${wallet}`,
   legacyPending: (wallet: string) => `outpace:v1:pending:${wallet}`,
   preferences: "outpace:v1:preferences",
+  /** Name of the wallet last connected, for reconnecting after a reload. Never an address. */
+  lastWallet: "outpace:v1:last-wallet",
 };
 
 type Validator<T> = { safeParse(v: unknown): { success: true; data: T } | { success: false } };

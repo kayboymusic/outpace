@@ -5,10 +5,12 @@ import { shortAddress } from "../../shared/format";
 export function WalletButton() {
   const { wallets, account, connectTo, disconnect } = useWalletSession();
   if (account) return (
-    <div className="who">
-      <span title={account.address}>{shortAddress(account.address)}</span>
-      <button className="quiet" onClick={disconnect}>Disconnect</button>
-    </div>
+    <details className="menu">
+      <summary className="secondary small who-chip" title={account.address}><i className="who-dot" aria-hidden="true" />{shortAddress(account.address)}</summary>
+      <div className="menu-list">
+        <button className="quiet" onClick={disconnect}>Disconnect</button>
+      </div>
+    </details>
   );
   if (!wallets.length) return <span className="who muted" title="Install Phantom or Solflare, or open this page in your wallet app's browser.">No wallet found</span>;
   if (wallets.length === 1) return <button className="secondary small" onClick={() => connectTo(wallets[0])}>Connect {wallets[0].name}</button>;

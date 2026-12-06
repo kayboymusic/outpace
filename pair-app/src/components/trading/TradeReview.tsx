@@ -38,7 +38,7 @@ export function TradeReview({ review, live, busy, onConfirm, onCancel, onRefresh
           <small>{f.availableCollateralUsd === null ? "Available collateral is loading" : `${usd(f.availableCollateralUsd)} available in Phoenix`}</small></dd></div>}
         {f.feesUsd !== null && <div><dt>Trading fees</dt><dd>{usd(f.feesUsd)}<small>Charged by Phoenix when the orders fill</small></dd></div>}
         {review.kind === "open" && f.fundingPerDayUsd === null && <div><dt>Funding</dt><dd>Unavailable<small>Funding rates hadn't loaded when this was checked</small></dd></div>}
-        {f.fundingPerDayUsd !== null && <div><dt>Funding</dt><dd>{Math.abs(f.fundingPerDayUsd) < 0.005 ? "About $0.00 a day" : f.fundingPerDayUsd > 0 ? `You pay about ${usd(f.fundingPerDayUsd)} a day` : `You receive about ${usd(-f.fundingPerDayUsd)} a day`}<small>Estimate at today's rates</small></dd></div>}
+        {f.fundingPerDayUsd !== null && <div><dt>Funding</dt><dd>{Math.abs(f.fundingPerDayUsd) < 0.005 ? "Less than $0.01 a day" : f.fundingPerDayUsd > 0 ? `You pay about ${usd(f.fundingPerDayUsd)} a day` : `You receive about ${usd(-f.fundingPerDayUsd)} a day`}<small>Estimate at today's rates</small></dd></div>}
         <div><dt>Network fee</dt><dd>Up to {sol(review.prepared.maxNetworkFeeLamports)}<small>Paid to Solana even if the trade fails</small></dd></div>
       </dl>
 

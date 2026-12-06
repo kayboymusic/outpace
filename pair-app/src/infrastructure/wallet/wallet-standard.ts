@@ -16,11 +16,17 @@ export function watchWallets(onChange: (w: Wallet[]) => void): () => void {
 }
 
 export async function connect(wallet: Wallet): Promise<WalletAccount> {
-  const { accounts } = await (wallet.features[StandardConnect] as any).connect();
-  const account = accounts.find((a: WalletAccount) => a.chains.includes(CHAIN)) ?? accounts[0];
+  const account = pick(await (wallet.features[StandardConnect] as any).connect());
   if (!account) throw new Error("The wallet didn't share an account.");
   return account;
 }
+
+/** Reconnects without a prompt, only if the user already approved this site in the wallet; otherwise null. */
+export async function reconnect(wallet: Wallet): Promise<WalletAccount | null> {
+  return pick(await (wallet.features[StandardConnect] as any).connect({ silent: true }));
+}
+
+const pick = ({ accounts }: { accounts: readonly WalletAccount[] }) => accounts.find((a) => a.chains.includes(CHAIN)) ?? accounts[0] ?? null;
 
 export async function disconnect(wallet: Wallet) {
   await (wallet.features[StandardDisconnect] as any)?.disconnect?.();

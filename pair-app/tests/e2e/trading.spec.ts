@@ -67,7 +67,7 @@ test("a reload while Solana is confirming resumes the same transaction and never
   expect(chain.errors).toEqual([]);
   await page.reload();
   const sentBeforeReload = chain.sends.length;
-  await connect(page);
+  // No Connect click: the wallet reconnects by itself after a reload, and the next check needs a connected account.
   await expect(page.getByText("Waiting for your last trade to be confirmed.")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Waiting for the last trade" })).toBeDisabled();
   await page.getByRole("link", { name: "Portfolio" }).first().click();
