@@ -80,15 +80,15 @@ export async function installWallet(page: Page, address: string, mode: WalletMod
   await page.addInitScript(({ address, mode }) => {
     const listeners = new Set<(p: unknown) => void>();
     const make = (a: string) => ({ address: a, publicKey: new Uint8Array(32), chains: ["solana:mainnet"], features: ["solana:signTransaction"] });
-    const w: any = (window as any).__wallet = { mode, signs: 0, account: make(address),
+    const w: any = (window as any).__wallet = { mode, signs: 0, connects: 0, account: make(address),
       switchTo(a: string) { w.account = make(a); wallet.accounts = [w.account]; listeners.forEach((l) => l({ accounts: [w.account] })); } };
     const wallet: any = {
       version: "1.0.0", name: "Test Wallet", icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8'/%3E%3C/svg%3E",
       chains: ["solana:mainnet"], accounts: [],
       features: {
-        // Like a real wallet: a silent connect only succeeds once this site has been approved.
-        "standard:connect": { version: "1.0.0", connect: async (input?: { silent?: boolean }) => {
-          if (input?.silent && !localStorage.getItem("test-wallet:approved")) return { accounts: [] };
+        // Like MetaMask, connect ignores `silent` (it would prompt), so the app must never call it unprompted.
+        "standard:connect": { version: "1.0.0", connect: async () => {
+          w.connects++;
           localStorage.setItem("test-wallet:approved", "1");
           wallet.accounts = [w.account]; return { accounts: wallet.accounts };
         } },
@@ -102,6 +102,8 @@ export async function installWallet(page: Page, address: string, mode: WalletMod
       },
     };
     window.addEventListener("wallet-standard:app-ready", (e: any) => e.detail.register(wallet));
+    // Also like MetaMask: once this site is approved, the wallet restores its session shortly after loading and announces it.
+    if (localStorage.getItem("test-wallet:approved")) setTimeout(() => { wallet.accounts = [w.account]; listeners.forEach((l) => l({ accounts: wallet.accounts })); }, 300);
   }, { address, mode });
 }
 
@@ -112,3 +114,5 @@ export async function seedPairs(page: Page, wallet: string, account: string, pai
 }
 
 export const signCount = (page: Page) => page.evaluate(() => (window as any).__wallet.signs as number);
+/** Times the app called the wallet's connect on this page; each would be a prompt in a real wallet. */
+export const connectCount = (page: Page) => page.evaluate(() => (window as any).__wallet.connects as number);

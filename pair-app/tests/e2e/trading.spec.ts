@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { findAccounts, freshCloser, freshOpener, seededPair, type Accounts, type Opener } from "./support/accounts";
-import { installFakeChain, installWallet, seedPairs, signCount, type WalletMode } from "./support/fake-chain";
+import { connectCount, installFakeChain, installWallet, seedPairs, signCount, type WalletMode } from "./support/fake-chain";
 
 // The signing journeys (spec §21.3), against a build with live trading on. Market data, accounts and every
 // simulation are real mainnet; the wallet and the send are fakes, so no transaction can reach Solana (fake-chain.ts).
@@ -76,7 +76,8 @@ test("a reload while Solana is confirming resumes the same transaction and never
   chain.hold = false; // Solana confirms
   await expect(page.getByRole("listitem").filter({ hasText: `${long} over ${short}` }).getByText("Open", { exact: true })).toBeVisible({ timeout: 45_000 });
   expect(chain.sends.length).toBe(sentBeforeReload); // the reloaded page only checked; it sent nothing
-  expect(await signCount(page)).toBe(0); // and never asked the wallet (this page's count starts at 0)
+  expect(await signCount(page)).toBe(0); // and never asked the wallet to sign (this page's count starts at 0)
+  expect(await connectCount(page)).toBe(0); // nor to connect: it picked up the session the wallet restored
   expect(chain.errors).toEqual([]);
 });
 

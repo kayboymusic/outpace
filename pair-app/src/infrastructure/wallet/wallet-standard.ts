@@ -21,12 +21,22 @@ export async function connect(wallet: Wallet): Promise<WalletAccount> {
   return account;
 }
 
-/** Reconnects without a prompt, only if the user already approved this site in the wallet; otherwise null. */
+/**
+ * Wallets known to honour `connect({ silent: true })`: no prompt unless this site is already approved. Others ignore
+ * `silent` and prompt (MetaMask opens an approval request), which on page load leaves a request pending that blocks
+ * the user's own Connect click. Those are only reconnected from a session they restore by themselves.
+ */
+const SILENT_CONNECT = new Set(["Phantom", "Solflare", "Backpack"]);
+
+/** Reconnects without ever prompting: the wallet's restored session, or a silent connect where that's safe. Otherwise null. */
 export async function reconnect(wallet: Wallet): Promise<WalletAccount | null> {
-  return pick(await (wallet.features[StandardConnect] as any).connect({ silent: true }));
+  const restored = solanaAccount(wallet.accounts);
+  if (restored || !SILENT_CONNECT.has(wallet.name)) return restored;
+  return solanaAccount((await (wallet.features[StandardConnect] as any).connect({ silent: true })).accounts);
 }
 
-const pick = ({ accounts }: { accounts: readonly WalletAccount[] }) => accounts.find((a) => a.chains.includes(CHAIN)) ?? accounts[0] ?? null;
+export const solanaAccount = (accounts: readonly WalletAccount[]) => accounts.find((a) => a.chains.includes(CHAIN)) ?? accounts[0] ?? null;
+const pick = ({ accounts }: { accounts: readonly WalletAccount[] }) => solanaAccount(accounts);
 
 export async function disconnect(wallet: Wallet) {
   await (wallet.features[StandardDisconnect] as any)?.disconnect?.();
