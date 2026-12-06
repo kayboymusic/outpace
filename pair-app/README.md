@@ -56,8 +56,10 @@ Presentational components never import the Phoenix SDK or build transactions; th
 ```bash
 npm run check        # types + unit tests + production build
 npm run test:live    # real trade code against Phoenix's live program, by simulation only
-npm run test:e2e     # Playwright smoke tests, desktop and phone (needs network)
+npm run test:e2e     # Playwright: smoke tests on desktop and phone, plus the signing journeys (needs network)
 ```
+
+The signing journeys (`tests/e2e/trading.spec.ts`) run against a production build with live trading on, at port 5174. They open, cancel, reload mid-confirmation, close, recover a missing leg and switch wallets. Market data, accounts and every simulation are real mainnet. The wallet and `sendTransaction` are fakes (`tests/e2e/support/fake-chain.ts`): the wallet writes random bytes where the signature goes, and sends are simulated rather than broadcast. Nothing can reach Solana. Public accounts of recent Phoenix traders are the read-only starting state; their addresses are cached in `test-results/` (git-ignored) and never printed.
 
 The live test signs and sends nothing. It reads public account state from recent Phoenix traders, in memory only.
 First run of E2E needs `npx playwright install chromium`.

@@ -34,11 +34,12 @@ test("theme filter and search narrow the list and stay in the URL", async ({ pag
 });
 
 test("a matchup opens the trade page with a live quote", async ({ page }) => {
+  // Crypto, because stock books can be one-sided outside US market hours (then the panel says so instead).
   await page.goto("/");
-  await page.getByRole("link", { name: "NVIDIA vs AMD" }).click();
-  await expect(page).toHaveURL(/\/trade\/NVDA\/AMD$/);
-  await expect(page.getByRole("heading", { name: "I think NVDA will beat AMD" })).toBeVisible();
-  await expect(page.getByText(/NVDA at about \$/)).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("link", { name: "Solana vs Ethereum" }).click();
+  await expect(page).toHaveURL(/\/trade\/SOL\/ETH$/);
+  await expect(page.getByRole("heading", { name: "I think SOL will beat ETH" })).toBeVisible();
+  await expect(page.getByText(/SOL at about \$/)).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText(/No Solana wallet found/)).toBeVisible();
 });
 
