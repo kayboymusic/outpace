@@ -7,9 +7,9 @@ import { useMarketRegistry } from "../../hooks/useMarketRegistry";
 import { useTitle } from "../../hooks/useTitle";
 import { filterMatchups, resolveMatchups } from "../../systems/discovery";
 
-/** `/` — public discovery (spec §5.1). Filters live in the URL so they survive reloads and can be shared. */
+/** `/matchups` — public discovery (spec §5.1). Filters live in the URL so they survive reloads and can be shared. */
 export function MatchupsPage() {
-  useTitle("");
+  useTitle("Matchups");
   const { indexes, error } = useMarketRegistry();
   const [params, setParams] = useSearchParams();
   // Component state is the source of truth; the URL mirrors it. Router updates can be built from a

@@ -8,12 +8,15 @@ test.describe.configure({ mode: "serial" });
 let acc: Accounts;
 let opener: Opener; // the pair the current journey opens
 test.beforeAll(async () => { test.setTimeout(240_000); acc = await findAccounts(); });
+const NO_OPENER = "No recent Phoenix trader can open a pair right now; run again later.";
+const NO_CLOSER = "No recent Phoenix trader holds a crypto long and short that close cleanly right now; run again later.";
+const closer = () => acc.closer!;
 
 const connect = async (page: Page) => page.getByRole("button", { name: "Connect Test Wallet" }).first().click();
 const notice = (page: Page, text: string | RegExp) => page.getByRole("status").or(page.getByRole("alert")).filter({ hasText: text });
 
 async function openTrade(page: Page, mode: WalletMode = "sign") {
-  opener = await freshOpener(acc.opener);
+  opener = await freshOpener(acc.openers?.length ? acc.openers : [acc.opener!]);
   const chain = await installFakeChain(page);
   await installWallet(page, opener.wallet, mode);
   await page.goto(`/trade/${opener.long}/${opener.short}`);
@@ -35,6 +38,7 @@ async function openTrade(page: Page, mode: WalletMode = "sign") {
 }
 
 test("opening a pair: one signature, one transaction, and Portfolio shows it open", async ({ page }) => {
+  test.skip(!acc.opener, NO_OPENER);
   const { chain, sign } = await openTrade(page);
   await sign.dblclick(); // a double click must not ask the wallet twice
   const { long, short } = opener;
@@ -52,6 +56,7 @@ test("opening a pair: one signature, one transaction, and Portfolio shows it ope
 });
 
 test("cancelling in the wallet sends nothing and the trade can be reviewed again", async ({ page }) => {
+  test.skip(!acc.opener, NO_OPENER);
   const { chain, sign } = await openTrade(page, "reject");
   await sign.click();
   await expect(notice(page, "You cancelled in your wallet. Nothing was traded.")).toBeVisible();
@@ -60,6 +65,7 @@ test("cancelling in the wallet sends nothing and the trade can be reviewed again
 });
 
 test("a reload while Solana is confirming resumes the same transaction and never signs again", async ({ page }) => {
+  test.skip(!acc.opener, NO_OPENER);
   const { chain, sign } = await openTrade(page);
   chain.hold = true;
   await sign.click();
@@ -82,7 +88,8 @@ test("a reload while Solana is confirming resumes the same transaction and never
 });
 
 test("closing both legs of a pair moves it to History", async ({ page }) => {
-  const c = await freshCloser(acc.closer);
+  test.skip(!acc.closer, NO_CLOSER);
+  const c = await freshCloser(closer());
   const chain = await installFakeChain(page);
   await seedPairs(page, c.wallet, c.account, [seededPair(c)]);
   await installWallet(page, c.wallet);
@@ -100,7 +107,8 @@ test("closing both legs of a pair moves it to History", async ({ page }) => {
 });
 
 test("a pair with a missing leg is flagged and the remaining leg can be closed", async ({ page }) => {
-  const c = await freshCloser(acc.closer);
+  test.skip(!acc.closer, NO_CLOSER);
+  const c = await freshCloser(closer());
   const chain = await installFakeChain(page);
   await seedPairs(page, c.wallet, c.account, [seededPair(c, c.unheld)]);
   await installWallet(page, c.wallet);
@@ -116,7 +124,8 @@ test("a pair with a missing leg is flagged and the remaining leg can be closed",
 });
 
 test("a market already held blocks opening before anything is signed", async ({ page }) => {
-  const c = acc.closer;
+  test.skip(!acc.closer, NO_CLOSER);
+  const c = closer();
   await installWallet(page, c.wallet);
   await page.goto(`/trade/${c.long.symbol}/${c.unheld.symbol}`);
   await connect(page);
@@ -126,7 +135,8 @@ test("a market already held blocks opening before anything is signed", async ({ 
 });
 
 test("switching wallet account shows only that account's pairs", async ({ page }) => {
-  const c = acc.closer;
+  test.skip(!acc.closer, NO_CLOSER);
+  const c = closer();
   await seedPairs(page, c.wallet, c.account, [seededPair(c)]);
   await installWallet(page, c.wallet);
   await page.goto("/portfolio");

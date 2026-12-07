@@ -21,7 +21,8 @@ const OPEN_PAIRS: [string, string][] = [["SOL", "ETH"], ["BTC", "ETH"], ["BTC", 
 export interface Opener { wallet: string; long: string; short: string }
 /** A wallet holding a crypto long and a crypto short that close cleanly in simulation, plus a crypto market it doesn't hold. */
 export interface Closer { wallet: string; account: string; long: TrackedLeg; short: TrackedLeg; unheld: TrackedLeg }
-export interface Accounts { opener: Opener; closer: Closer }
+/** Either may be missing when no recent Phoenix trader fits right now; the journeys that need it are then skipped. */
+export interface Accounts { opener?: Opener; closer?: Closer; /** Backups: active traders often open positions between the search and the test. */ openers?: Opener[] }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const mark = async (s: string) => (await (await fetch(`https://perp-api.phoenix.trade/v1/market/${s}/stats/latest`)).json()).mark_price as number;
@@ -44,13 +45,14 @@ export async function findAccounts(): Promise<Accounts> {
     const markets = await fetchMarkets();
     const crypto = new Map(markets.filter((m) => m.tradable && m.category === "crypto").map((m) => [m.id, m]));
     const bySymbol = (s: string) => markets.find((m) => m.symbol === s)!;
-    let opener: Opener | undefined, closer: Closer | undefined;
+    const openers: Opener[] = [];
+    let closer: Closer | undefined;
     const seen = new Set<string>();
     for (const s of ["SOL", "ETH", "BTC", "HYPE", "XRP", "DOGE", "SUI"]) {
       const body: any = await (await fetch(`https://perp-api.phoenix.trade/v1/trades/${s}/fills?limit=120`)).json();
       const rows: any[] = Array.isArray(body) ? body : (Object.values(body).find(Array.isArray) as any[]) ?? [];
       for (const sig of [...new Set(rows.filter((x) => /^Place/.test(x.instructionType)).map((x) => x.transactionSignature))].slice(0, 15)) {
-        if (opener && closer) break;
+        if (openers.length >= 3 && closer) break;
         await sleep(700); // the public RPC rate-limits bursts
         const tx = await rpc<any>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "confirmed" }]).catch(() => null);
         for (const ix of tx?.transaction.message.instructions ?? []) {
@@ -61,9 +63,9 @@ export async function findAccounts(): Promise<Accounts> {
           if (!acct || acct.collateralUsd < 30) continue;
           const [ts, lamports] = await Promise.all([fetchTraderState(auth).catch(() => null), rpc<any>("getBalance", [auth]).then((r) => r.value as number).catch(() => 0)]);
           if (!ts || lamports < 200_000) continue;
-          if (!opener && ts.canPlaceMarketOrders && ts.canIncreaseRisk && ts.availableCollateralUsd > 30) {
+          if (openers.length < 3 && ts.canPlaceMarketOrders && ts.canIncreaseRisk && ts.availableCollateralUsd > 30) {
             const pair = OPEN_PAIRS.find(([a, b]) => [a, b].every((x) => !acct.positions.has(bySymbol(x).id) && !(ts.markets.get(x)?.limitOrderMarginUsd)));
-            if (pair) opener = { wallet: auth, long: pair[0], short: pair[1] };
+            if (pair) openers.push({ wallet: auth, long: pair[0], short: pair[1] });
           }
           // Accounts with many positions are usually bots, whose positions change mid-test.
           if (!closer && ts.canReduceRisk && acct.positions.size <= 30) {
@@ -84,10 +86,12 @@ export async function findAccounts(): Promise<Accounts> {
         }
       }
     }
-    if (!opener || !closer) throw new Error(`No suitable Phoenix accounts found right now (opener: ${!!opener}, closer: ${!!closer}). Try again later.`);
-    mkdirSync("test-results", { recursive: true });
-    writeFileSync(CACHE, JSON.stringify({ at: Date.now(), accounts: { opener, closer } }));
-    return { opener, closer };
+    const found: Accounts = { opener: openers[0], openers, closer };
+    if (openers.length && closer) { // only a complete set is cached, so a partial result is searched again next run
+      mkdirSync("test-results", { recursive: true });
+      writeFileSync(CACHE, JSON.stringify({ at: Date.now(), accounts: found }));
+    }
+    return found;
   } finally { phoenix.dispose(); }
 }
 
@@ -105,17 +109,18 @@ export async function freshCloser(c: Closer): Promise<Closer> {
   } finally { phoenix.dispose(); }
 }
 
-/** The opener with a pair it holds neither side of right now (traders open positions between runs). */
-export async function freshOpener(o: Opener): Promise<Opener> {
+/** The first candidate with a pair it holds neither side of right now (traders open positions between runs). */
+export async function freshOpener(candidates: Opener[]): Promise<Opener> {
   const phoenix = createPhoenixGateway(RPC);
   try {
-    const [acct, markets] = await Promise.all([createAccountReader(phoenix, httpRpc(RPC)).loadAccount(o.wallet), fetchMarkets()]);
+    const reader = createAccountReader(phoenix, httpRpc(RPC)), markets = await fetchMarkets();
     const id = (s: string) => markets.find((m) => m.symbol === s)!.id;
-    const pair = acct && OPEN_PAIRS.find(([a, b]) => !acct.positions.has(id(a)) && !acct.positions.has(id(b)));
-    if (!pair) {
-      rmSync(CACHE, { force: true });
-      throw new Error("The test account now holds every candidate market; run again to pick another.");
+    for (const o of candidates) {
+      const acct = await reader.loadAccount(o.wallet);
+      const pair = acct && OPEN_PAIRS.find(([a, b]) => !acct.positions.has(id(a)) && !acct.positions.has(id(b)));
+      if (pair) return { ...o, long: pair[0], short: pair[1] };
     }
-    return { ...o, long: pair[0], short: pair[1] };
+    rmSync(CACHE, { force: true });
+    throw new Error("Every test account now holds every candidate market; run again to pick others.");
   } finally { phoenix.dispose(); }
 }

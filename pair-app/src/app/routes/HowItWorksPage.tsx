@@ -17,7 +17,7 @@ export function HowItWorksPage() {
       <p>Outpace never holds your funds or keys. Positions live in your own Phoenix account, and every trade needs your approval in your wallet.</p>
       <h2>Not financial advice</h2>
       <p>Outpace is an unaudited hackathon prototype. Matchups are examples, not recommendations. Phoenix isn't available in the US or sanctioned countries.</p>
-      <p><Link to="/">Explore matchups</Link></p>
+      <p><Link to="/matchups">Explore matchups</Link></p>
     </article>
   );
 }

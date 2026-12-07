@@ -20,7 +20,7 @@ export function AppShell() {
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22 13 13l5 4 9-10" /><path className="b" d="M5 26h22" /></svg>Outpace
         </NavLink>
         <nav aria-label="Main">
-          <NavLink to="/" end>Matchups</NavLink>
+          <NavLink to="/matchups">Matchups</NavLink>
           <NavLink to="/portfolio">Portfolio</NavLink>
           <NavLink to="/how-it-works">How it works</NavLink>
         </nav>

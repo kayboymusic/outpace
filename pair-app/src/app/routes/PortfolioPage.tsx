@@ -101,7 +101,7 @@ export function PortfolioPage() {
 
       <h2>Open pairs</h2>
       {!active.length ? (
-        <div className="empty"><p>No open pairs from this browser.</p><p><Link to="/">Explore matchups</Link> to open one.</p></div>
+        <div className="empty"><p>No open pairs from this browser.</p><p><Link to="/matchups">Explore matchups</Link> to open one.</p></div>
       ) : (
         <ul>
           {active.map((r) => {

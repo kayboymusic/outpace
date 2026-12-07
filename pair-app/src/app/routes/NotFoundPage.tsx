@@ -6,7 +6,7 @@ export function NotFoundPage() {
   return (
     <section className="compose">
       <h1>This page doesn't exist.</h1>
-      <p className="sub"><Link to="/">Go to matchups</Link></p>
+      <p className="sub"><Link to="/matchups">Go to matchups</Link></p>
     </section>
   );
 }

@@ -1,17 +1,31 @@
+import { existsSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 // No wallet is installed in the test browser: every page must still work for public browsing (spec §1.3).
+// The dev server is in simulation mode unless .env.local turns live trading on (as for a signed live test).
+const liveTrading = existsSync(".env.local") && /VITE_TRADING_MODE=enabled/.test(readFileSync(".env.local", "utf8"));
+
+test("the landing page explains Outpace, shows live matchups and leads into the app", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Back one market against another.");
+  const live = page.getByRole("listitem").filter({ has: page.getByRole("link", { name: "Solana vs Ethereum" }) });
+  await expect(live.getByText(/ahead by .* in 24 hours|Level over the last 24 hours/)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: /Four steps for you/ })).toBeVisible();
+  await page.getByRole("link", { name: "Open the app" }).first().click();
+  await expect(page).toHaveURL(/\/matchups$/);
+  await expect(page.getByRole("link", { name: "NVIDIA vs AMD" })).toBeVisible();
+});
 
 test("matchups load without a wallet", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/matchups");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Back one market against another.");
   await expect(page.getByRole("link", { name: "NVIDIA vs AMD" })).toBeVisible();
   await expect(page.getByText(/Not tradable here: GOLD and WTIOIL/)).toBeVisible();
-  await expect(page.getByRole("status").filter({ hasText: "Live trading is off" })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Live trading is off" })).toHaveCount(liveTrading ? 0 : 1);
 });
 
 test("matchup cards show the last 24 hours", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/matchups");
   const card = page.getByRole("listitem").filter({ has: page.getByRole("link", { name: "Solana vs Ethereum" }) });
   await expect(card.getByText(/ahead by .* in 24 hours|Level over the last 24 hours/)).toBeVisible({ timeout: 30_000 });
   await expect(card.getByText(/SOL [+−]\d/)).toBeVisible();
@@ -19,7 +33,7 @@ test("matchup cards show the last 24 hours", async ({ page }) => {
 });
 
 test("theme filter and search narrow the list and stay in the URL", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/matchups");
   await page.getByRole("group", { name: "Filter by theme" }).getByRole("button", { name: "Crypto", exact: true }).click();
   await expect(page).toHaveURL(/theme=Crypto/);
   await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Crypto"]);
@@ -35,7 +49,7 @@ test("theme filter and search narrow the list and stay in the URL", async ({ pag
 
 test("a matchup opens the trade page with a live quote", async ({ page }) => {
   // Crypto, because stock books can be one-sided outside US market hours (then the panel says so instead).
-  await page.goto("/");
+  await page.goto("/matchups");
   await page.getByRole("link", { name: "Solana vs Ethereum" }).click();
   await expect(page).toHaveURL(/\/trade\/SOL\/ETH$/);
   await expect(page.getByRole("heading", { name: "I think SOL will beat ETH" })).toBeVisible();
@@ -87,7 +101,7 @@ test("the theme control switches to dark", async ({ page }) => {
 
 test("no horizontal scroll on a phone", async ({ page, isMobile }) => {
   test.skip(!isMobile, "mobile only");
-  for (const path of ["/", "/trade/NVDA/AMD", "/portfolio", "/how-it-works"]) {
+  for (const path of ["/", "/matchups", "/trade/NVDA/AMD", "/portfolio", "/how-it-works"]) {
     await page.goto(path);
     await page.waitForLoadState("networkidle").catch(() => {});
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), path).toBe(true);

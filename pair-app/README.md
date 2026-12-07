@@ -39,7 +39,7 @@ SOLANA_RPC_URL=             # optional private RPC; server-only, never prefix wi
 
 | Path | What lives there |
 |---|---|
-| `src/app/` | Router, providers, app-wide services, and the five pages in `routes/` |
+| `src/app/` | Router, providers, app-wide services, and the pages in `routes/`: the landing page at `/` (loads no trading code), then the app at `/matchups`, `/trade`, `/portfolio` and `/how-it-works`, each loaded on first visit |
 | `src/systems/` | The spec's logical systems: registry, market data, discovery, analytics, quote, risk, execution, simulation, lifecycle, portfolio, persistence, observability, sharing |
 | `src/domain/` | Canonical contracts, error codes and messages, domain events |
 | `src/infrastructure/` | Phoenix (markets, stream, accounts, orders), Solana (RPC, transactions), wallet, storage adapters |
