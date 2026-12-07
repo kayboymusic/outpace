@@ -6,6 +6,7 @@ import { gapPoints, signedPct } from "../../shared/format";
 import { usePairHistory } from "../../hooks/usePairHistory";
 import { GapSparkline } from "../charts/GapSparkline";
 import { MarketLogo, MarketPair } from "../ui/MarketLogo";
+import { isDemoPair } from "../../systems/demo";
 
 const Sentence = ({ long, short }: { long: string; short: string }) => (
   <span className="card-sentence"><MarketLogo symbol={long} size="0.9em" /><b className="sym-long">{long}</b> will beat <MarketLogo symbol={short} size="0.9em" /><b className="sym-short">{short}</b></span>
@@ -24,7 +25,8 @@ export function MatchupCard({ view }: { view: MatchupView }) {
   );
   return (
     <li className="card">
-      <div className="card-head"><MarketPair long={pair.longSymbol} short={pair.shortSymbol} /><h3><Link to={tradePath(pair.longSymbol, pair.shortSymbol)}>{pair.title}</Link></h3></div>
+      <div className="card-head"><MarketPair long={pair.longSymbol} short={pair.shortSymbol} /><h3><Link to={tradePath(pair.longSymbol, pair.shortSymbol)}>{pair.title}</Link></h3>
+        {isDemoPair(pair.longSymbol, pair.shortSymbol) && <span className="demo-chip" title="Try the whole flow with a sample account. Nothing is sent.">Demo</span>}</div>
       <Sentence long={pair.longSymbol} short={pair.shortSymbol} />
       <CardGap long={pair.longSymbol} short={pair.shortSymbol} />
       <p className="card-desc">{pair.description}</p>

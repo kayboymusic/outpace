@@ -343,3 +343,13 @@ h2 { margin: 0 0 18px; font-size: 1.5rem; }
 .pair-name .mlogo { margin-right: 2px; }
 .legend .mlogo { margin-left: -2px; }
 .history-list .mlogo-pair { margin-right: 4px; }
+
+/* ---------- Demo matchup (NVDA over AMD): always labelled ---------- */
+.demo-flag { margin: 0; display: flex; align-items: baseline; gap: 10px; padding: 10px 12px; border-radius: var(--radius-input); background: var(--accent-soft); color: var(--ink); font-size: 13px; line-height: 1.5; border: 1px dashed color-mix(in srgb, var(--accent-text) 45%, transparent); }
+.demo-flag b, .demo-chip { flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 8px; line-height: 1.5; }
+.demo-chip { display: inline-block; vertical-align: middle; margin-left: auto; }
+.demo-portfolio { margin-top: 8px; display: grid; gap: 12px; }
+.demo-portfolio h2 { margin-bottom: 0; }
+.demo-portfolio ul { margin: 0; }
+.pairs-demo-only:empty { display: none; }
+.pairs-demo-only { padding-top: 0; }

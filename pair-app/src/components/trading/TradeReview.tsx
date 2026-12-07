@@ -12,8 +12,10 @@ const sol = (lamports: number) => `${(lamports / 1e9).toFixed(6).replace(/0+$/, 
  * The last screen before the wallet opens (spec §5.3). Every figure comes from the simulated transaction's own quote.
  * Prices are held for a short time; after that the trade must be checked again.
  */
-export function TradeReview({ review, live, busy, onConfirm, onCancel, onRefresh }: {
+export function TradeReview({ review, live, busy, onConfirm, onCancel, onRefresh, demo = false }: {
   review: Review; live: boolean; busy: boolean; onConfirm: () => void; onCancel: () => void; onRefresh: () => void;
+  /** The demo matchup: same screen, but it says nothing is simulated, signed or sent. */
+  demo?: boolean;
 }) {
   const now = useNow(500);
   const status = reviewStatus(review, now, null);
@@ -25,7 +27,8 @@ export function TradeReview({ review, live, busy, onConfirm, onCancel, onRefresh
   return (
     <section className="review" aria-labelledby="review-title">
       <h3 id="review-title" ref={heading} tabIndex={-1}>{title}</h3>
-      <p className="fine">Simulated against Phoenix just now: {review.kind === "open" ? "both sides would fill" : "these positions would close"} at these limits.</p>
+      {demo ? <p className="demo-flag"><b>Demo</b>Live Phoenix prices with a sample account. Confirming won't open your wallet or send anything.</p>
+        : <p className="fine">Simulated against Phoenix just now: {review.kind === "open" ? "both sides would fill" : "these positions would close"} at these limits.</p>}
       <dl>
         {f.legs.map((l) => (
           <div key={l.symbol}>
@@ -53,7 +56,7 @@ export function TradeReview({ review, live, busy, onConfirm, onCancel, onRefresh
         </>
       ) : live ? (
         <div className="review-actions">
-          <button className="primary go" onClick={onConfirm} disabled={busy} aria-describedby="review-timer">Confirm and sign in wallet</button>
+          <button className="primary go" onClick={onConfirm} disabled={busy} aria-describedby="review-timer">{demo ? "Confirm and sign (demo)" : "Confirm and sign in wallet"}</button>
           <button className="quiet" onClick={onCancel} disabled={busy}>Cancel</button>
           <small id="review-timer" className="fine" aria-live="off">Prices held for {status.secondsLeft} {status.secondsLeft === 1 ? "second" : "seconds"}.</small>
         </div>
@@ -63,7 +66,7 @@ export function TradeReview({ review, live, busy, onConfirm, onCancel, onRefresh
           <div className="review-actions"><button className="secondary" onClick={onCancel}>Done</button></div>
         </>
       )}
-      <p className="fine">Your wallet will show this same transaction. Approve it only if it matches. Outpace holds prices for {RISK_POLICY.quoteLifetimeMs / 1000} seconds.</p>
+      {!demo && <p className="fine">Your wallet will show this same transaction. Approve it only if it matches. Outpace holds prices for {RISK_POLICY.quoteLifetimeMs / 1000} seconds.</p>}
     </section>
   );
 }

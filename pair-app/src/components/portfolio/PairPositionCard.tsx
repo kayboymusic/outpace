@@ -18,8 +18,8 @@ const STATUS_LABEL: Record<ReconciledPair["status"], string> = {
 };
 
 /** One tracked pair, reconciled against the chain (PORT-02, PORT-04–07). Closing always goes through a review. */
-export function PairPositionCard({ r, value, stats, now, busy, busyLabel, traderState, walletLamports, onReviewClose, review }: {
-  r: ReconciledPair; value: PairValue; stats: Record<string, LiveStats>; now: number;
+export function PairPositionCard({ r, value, stats, now, busy, busyLabel, traderState, walletLamports, onReviewClose, review, demo = false }: {
+  r: ReconciledPair; value: PairValue; stats: Record<string, LiveStats>; now: number; demo?: boolean;
   busy: boolean; busyLabel: string | null; traderState: TraderState | null | undefined; walletLamports: number | undefined;
   onReviewClose: (r: ReconciledPair, orders: OrderIntent[]) => void; review?: ReactNode;
 }) {
@@ -66,7 +66,7 @@ export function PairPositionCard({ r, value, stats, now, busy, busyLabel, trader
       {action && !review && (
         <div className="pair-actions">
           <button className={status === "open" ? "secondary" : "primary"} disabled={isBlocked(findings)} onClick={close}>
-            {busyLabel ?? (canClose() ? `Review: ${action}` : `Review (simulation): ${action}`)}
+            {busyLabel ?? (demo || canClose() ? `Review: ${action}` : `Review (simulation): ${action}`)}
           </button>
         </div>
       )}

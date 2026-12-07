@@ -20,21 +20,37 @@ import { useExecutionStore } from "../../stores/executionStore";
 import { usePortfolioStore } from "../../stores/portfolioStore";
 import { Notice } from "../ui/Notice";
 import { MarketLogo } from "../ui/MarketLogo";
+import { DEMO, DEMO_LAMPORTS, DEMO_NOTE, demoAccount, demoFeed, demoTraderState, isDemoPair } from "../../systems/demo";
+import { useDemoExecution } from "../../hooks/useDemoExecution";
+import { demoPositions, useDemoStore } from "../../stores/demoStore";
 
 /** Size, price limit, live quote and the one button that opens the pair (spec §5.3–5.4). */
 export function TradePanel({ long, short }: { long: MarketDefinition; short: MarketDefinition }) {
   const [amount, setAmount] = useState("100");
   const [slippageBps, setSlippageBps] = useState<number>(RISK_POLICY.defaultSlippageBps);
-  const live = useLiveMarkets([long.symbol, short.symbol], [long.symbol, short.symbol]);
+  // NVDA vs AMD runs as a labelled demo against a sample account (systems/demo). Everything else is real.
+  const demo = isDemoPair(long.symbol, short.symbol);
+  const liveFeed = useLiveMarkets([long.symbol, short.symbol], [long.symbol, short.symbol]);
   const now = useNow();
+  const live = demo ? demoFeed(liveFeed, now) : liveFeed;
   const { wallets, account: walletAccount, connectTo } = useWalletSession();
-  const { account } = useTradingAccount();
-  const pending = usePortfolioStore((s) => s.pending);
-  const pairCount = usePortfolioStore((s) => s.pairs.length);
+  const { account: realAccount } = useTradingAccount();
+  const realPending = usePortfolioStore((s) => s.pending);
+  const realPairCount = usePortfolioStore((s) => s.pairs.length);
+  const demoPairs = useDemoStore((s) => s.pairs);
   const { step, notice, review: pendingReview } = useExecutionStore();
-  const { review, confirm, cancel } = useTradeExecution();
-  const traderState = useTraderState();
-  const walletLamports = useSolBalance();
+  const realExec = useTradeExecution(), demoExec = useDemoExecution();
+  const { review, confirm, cancel } = demo ? demoExec : realExec;
+  const realTraderState = useTraderState();
+  const realLamports = useSolBalance();
+  const openDemo = demoPairs.filter((x) => !x.closedAt);
+  const account = demo ? demoAccount(demoPositions(demoPairs)) : realAccount;
+  const traderState = demo ? demoTraderState(openDemo.reduce((m, x) => m + (estimateInitialMarginUsd([
+    { usd: Number(x.long.lots) / 10 ** x.long.lotDecimals * x.long.entry, maxLeverage: long.maxLeverage },
+    { usd: Number(x.short.lots) / 10 ** x.short.lotDecimals * x.short.entry, maxLeverage: short.maxLeverage }]) ?? 0), 0)) : realTraderState;
+  const walletLamports = demo ? DEMO_LAMPORTS : realLamports;
+  const pending = demo ? null : realPending;
+  const pairCount = demo ? openDemo.length : realPairCount;
   const openReview = pendingReview?.kind === "open" ? pendingReview : null;
   // A changed amount or limit is a different trade: drop any review of the old one (spec §5.3).
   useEffect(() => { if (useExecutionStore.getState().review?.kind === "open") cancel(); }, [amount, slippageBps, cancel]);
@@ -45,18 +61,18 @@ export function TradePanel({ long, short }: { long: MarketDefinition; short: Mar
     notionalPerLegUsd: Number(amount), slippageBps, feed: live, now,
   }), [long, short, live, amount, slippageBps, now]);
   const ready = quote.ok ? quote : null;
-  const findings = walletAccount ? evaluateOpening({
+  const findings = (walletAccount || demo ? evaluateOpening({
     account, long, short, hasPendingExecution: !!pending, traderState, walletLamports, quote: ready ?? undefined, slippageBps, now,
-  }) : [];
+  }) : []).filter((f) => !(demo && f.code === "TRADING_PAUSED"));
   const blocked = isBlocked(findings);
   const busy = step !== "idle" || !!pending;
-  const live_ = canOpen();
-  const label = STEP_LABEL[step] ?? (pending ? "Waiting for the last trade" : live_ ? "Review trade" : "Review trade (simulation)");
+  const live_ = demo || canOpen();
+  const label = (demo && step === "sending" ? "Sending (demo)…" : STEP_LABEL[step]) ?? (pending ? "Waiting for the last trade" : live_ ? "Review trade" : "Review trade (simulation)");
 
   function open() {
-    if (!ready || !walletAccount || !account) return;
+    if (!ready || !account || (!demo && !walletAccount)) return;
     const pair: PairRecord = {
-      schemaVersion: 1, id: crypto.randomUUID(), network: NETWORK, walletAddress: walletAccount.address, accountAddress: account.tradingAccountAddress,
+      schemaVersion: 1, id: crypto.randomUUID(), network: NETWORK, walletAddress: demo ? DEMO.address : walletAccount!.address, accountAddress: account.tradingAccountAddress,
       long: { symbol: long.symbol, assetId: long.id, lots: String(ready.longLots), entry: ready.longFill.avg, lotDecimals: long.lotDecimals },
       short: { symbol: short.symbol, assetId: short.id, lots: String(ready.shortLots), entry: ready.shortFill.avg, lotDecimals: short.lotDecimals },
       openingSignature: "", closingSignatures: [], openedAt: Date.now(),
@@ -97,6 +113,7 @@ export function TradePanel({ long, short }: { long: MarketDefinition; short: Mar
         </div>
 
         <div className="summary">
+          {demo && <p className="demo-flag"><b>Demo</b>{DEMO_NOTE}</p>}
           {openReview ? null : !quote.ok ? <Notice>{quote.message}</Notice> : (
             <dl>
               <div><dt><MarketLogo symbol={long.symbol} tone="long" />Buy {long.symbol}</dt><dd>{units(lotsToUnits(quote.longLots, long.lotDecimals))} {long.symbol} at about {price(quote.longFill.avg)}<small>{usd(quote.longUsd)}, no higher than {price(quote.longFill.limit)}</small></dd></div>
@@ -115,20 +132,20 @@ export function TradePanel({ long, short }: { long: MarketDefinition; short: Mar
           ))}
           {account && account.collateralUsd > 0 && <p className="collateral">USDC collateral in Phoenix: {usd(account.collateralUsd)}</p>}
 
-          {!walletAccount ? (
+          {!walletAccount && !demo ? (
             <div className="connect">
               {wallets.length ? wallets.map((w) => (
                 <button key={w.name} className="primary" onClick={() => connectTo(w)}><img src={w.icon} alt="" width={20} height={20} />Connect {w.name}</button>
               )) : <Notice>No Solana wallet found. On a computer, install Phantom or Solflare. On a phone, open this page in your wallet app's browser.</Notice>}
             </div>
           ) : openReview ? (
-            <TradeReview review={openReview} live={live_} busy={step !== "reviewing"} onConfirm={() => void confirm()} onCancel={cancel} onRefresh={open} />
+            <TradeReview review={openReview} demo={demo} live={live_} busy={step !== "reviewing"} onConfirm={() => void confirm()} onCancel={cancel} onRefresh={open} />
           ) : (
             <button className="primary go" disabled={!ready || blocked || busy} onClick={open} aria-busy={step !== "idle"}>{label}</button>
           )}
           {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
           {pairCount > 0 && <p className="fine"><Link to="/portfolio">View your {pairCount === 1 ? "pair" : `${pairCount} pairs`} in Portfolio</Link></p>}
-          {!openReview && <p className="fine">Reviewing simulates the exact trade first; your wallet opens only after you confirm. Phoenix fills both sides together or neither. Each side can still be liquidated on its own later.</p>}
+          {!openReview && !demo && <p className="fine">Reviewing simulates the exact trade first; your wallet opens only after you confirm. Phoenix fills both sides together or neither. Each side can still be liquidated on its own later.</p>}
         </div>
       </div>
     </section>

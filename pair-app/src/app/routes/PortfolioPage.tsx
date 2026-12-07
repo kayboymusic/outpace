@@ -21,6 +21,7 @@ import { lotsToUnits } from "../../systems/trade-quote";
 import { STEP_LABEL, useExecutionStore } from "../../stores/executionStore";
 import { usePortfolioStore } from "../../stores/portfolioStore";
 import { MarketLogo, MarketPair } from "../../components/ui/MarketLogo";
+import { DemoPortfolio } from "../../components/portfolio/DemoPortfolio";
 
 const explorer = (sig: string) => `https://solscan.io/tx/${sig}`;
 const date = (t: number) => new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -78,12 +79,15 @@ export function PortfolioPage() {
   };
 
   if (!walletAccount) return (
+    <>
     <section className="compose">
       <h1>Your pairs</h1>
       <p className="sub">Connect the wallet you trade with to see the pairs you opened with Outpace.</p>
       {wallets.length ? <div className="connect">{wallets.map((w) => <button key={w.name} className="primary" onClick={() => connectTo(w)}><img src={w.icon} alt="" width={20} height={20} />Connect {w.name}</button>)}</div>
         : <Notice>No Solana wallet found. On a computer, install Phantom or Solflare. On a phone, open this page in your wallet app's browser.</Notice>}
     </section>
+    <section className="pairs pairs-demo-only"><DemoPortfolio showNotice /></section>
+    </>
   );
 
   return (
@@ -118,6 +122,8 @@ export function PortfolioPage() {
           })}
         </ul>
       )}
+
+      <DemoPortfolio showNotice={false} />
 
       {untracked.length > 0 && <OtherPositions untracked={untracked} indexes={indexes} stats={live.stats} />}
 
