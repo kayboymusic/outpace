@@ -156,3 +156,35 @@ test("portfolio explains when the connected wallet has no Phoenix account", asyn
   await expect(page.getByRole("heading", { name: "Open pairs" })).toBeVisible();
   await expect(page.getByText("No open pairs from this browser.")).toBeVisible();
 });
+
+test("wallet menus open only when clicked, and close after connecting or disconnecting", async ({ page }) => {
+  // Two test wallets, so the header offers a "Connect wallet" list rather than a single button.
+  await page.addInitScript(() => {
+    const account = { address: "6X9Fq2JToYAkzVKnBXN3pAVS3UhuVQhXwafWBegqu2Wq", publicKey: new Uint8Array(32), chains: ["solana:mainnet"], features: ["solana:signTransaction"] };
+    const make = (name: string) => ({ version: "1.0.0", name, icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8'/%3E%3C/svg%3E", chains: ["solana:mainnet"], accounts: [],
+      features: { "standard:connect": { version: "1.0.0", connect: async () => ({ accounts: [account] }) }, "standard:events": { version: "1.0.0", on: () => () => {} },
+        "solana:signTransaction": { version: "1.0.0", supportedTransactionVersions: [0], signTransaction: async () => { throw new Error("User rejected the request"); } } } });
+    window.addEventListener("wallet-standard:app-ready", (e: any) => { e.detail.register(make("Wallet A")); e.detail.register(make("Wallet B")); });
+  });
+  await page.goto("/matchups");
+  const header = page.getByRole("banner");
+  const menuItem = (name: string) => header.getByRole("menuitem", { name });
+  await expect(menuItem("Wallet A")).toHaveCount(0); // closed until asked
+  await header.getByRole("button", { name: "Connect wallet" }).click();
+  await menuItem("Wallet A").click();
+  const address = header.getByRole("button", { name: /6X9F…u2Wq/ });
+  await expect(address).toBeVisible();
+  await expect(menuItem("Disconnect")).toHaveCount(0); // connecting doesn't leave a menu open
+  await address.click();
+  await expect(menuItem("Disconnect")).toBeVisible();
+  await page.locator("h1").click(); // a click elsewhere closes it
+  await expect(menuItem("Disconnect")).toHaveCount(0);
+  await address.click();
+  await menuItem("Disconnect").click();
+  await expect(header.getByRole("button", { name: "Connect wallet" })).toBeVisible();
+  await expect(menuItem("Wallet A")).toHaveCount(0); // disconnecting doesn't leave the wallet list open
+  await header.getByRole("button", { name: "Connect wallet" }).click();
+  await expect(menuItem("Wallet B")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(menuItem("Wallet B")).toHaveCount(0);
+});

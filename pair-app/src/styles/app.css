@@ -58,8 +58,9 @@ a:hover { text-decoration-thickness: 2px; }
 .who-chip { font-weight: 500; font-variant-numeric: tabular-nums; }
 .who-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); animation: pulse-dot 2.4s ease-out infinite; color: var(--good); }
 .menu { position: relative; }
-.menu summary { list-style: none; }
-.menu summary::-webkit-details-marker { display: none; }
+.menu-caret { width: 12px; height: 12px; margin-right: -4px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: rotate 0.2s var(--ease-out); }
+.menu [aria-expanded="true"] { border-color: var(--accent-text); color: var(--accent-text); }
+.menu [aria-expanded="true"] .menu-caret { rotate: 180deg; }
 .menu-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 15; display: grid; gap: 2px; min-width: 190px; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow); animation: pop-in 0.18s var(--ease-out); }
 @keyframes pop-in { from { opacity: 0; translate: 0 -4px; scale: 0.98; } }
 .menu-list button { justify-content: flex-start; }
