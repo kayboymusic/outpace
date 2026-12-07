@@ -4,7 +4,6 @@ import { RouterProvider } from "react-router";
 import "@fontsource-variable/schibsted-grotesk";
 import "./styles/tokens.css";
 import "./styles/app.css";
-import "./styles/landing.css";
 import { Providers } from "./app/providers";
 import { router } from "./app/router";
 import "./stores/appStore"; // applies the saved theme before first paint

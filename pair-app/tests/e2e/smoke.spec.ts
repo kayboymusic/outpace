@@ -8,8 +8,10 @@ const liveTrading = existsSync(".env.local") && /VITE_TRADING_MODE=enabled/.test
 test("the landing page explains Outpace, shows live matchups and leads into the app", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Back one market against another.");
-  const live = page.getByRole("listitem").filter({ has: page.getByRole("link", { name: "Solana vs Ethereum" }) });
-  await expect(live.getByText(/ahead by .* in 24 hours|Level over the last 24 hours/)).toBeVisible({ timeout: 30_000 });
+  const live = page.getByRole("row").filter({ has: page.getByRole("link", { name: "Solana vs Ethereum" }) });
+  await expect(live.getByText(/^[+−]\d+\.\d+$/)).toBeVisible({ timeout: 30_000 }); // the live 24-hour gap
+  await page.getByText("Is Outpace audited?").click();
+  await expect(page.getByText(/It's a hackathon prototype/)).toBeVisible();
   await expect(page.getByRole("heading", { name: /Four steps for you/ })).toBeVisible();
   await page.getByRole("link", { name: "Open the app" }).first().click();
   await expect(page).toHaveURL(/\/matchups$/);

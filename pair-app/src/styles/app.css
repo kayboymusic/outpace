@@ -19,6 +19,7 @@ a { color: var(--link); text-underline-offset: 0.18em; }
 .theme svg { position: absolute; left: 10px; width: 14px; height: 14px; pointer-events: none; fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
 .theme svg path { fill: var(--ink-2); stroke: none; }
 .theme select { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-input); padding: 6px 8px 6px 30px; min-height: 36px; color: var(--ink-2); }
+.theme option { color: var(--ink); background: var(--surface); } /* the narrow picker hides its own text, not the list's */
 .who-chip { font-weight: 500; font-variant-numeric: tabular-nums; }
 .who-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--done-ink); }
 .mode-banner { margin: 0 0 8px; padding: 10px 14px; border-radius: var(--radius-input); background: var(--warning-bg); color: var(--warning-ink); font-size: 0.9375rem; }
