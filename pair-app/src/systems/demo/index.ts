@@ -1,23 +1,27 @@
-// Demo mode for one matchup (NVDA over AMD), for walkthroughs and the demo video. It runs the whole flow (quote,
-// review, sign, portfolio, close) against a sample account, with live Phoenix prices where Phoenix has them. Nothing is
-// signed or sent, and every screen it touches says so. All other matchups stay fully real.
+// Paper trading on two matchups (NVDA/AMD and BTC/ETH): the whole flow (quote, review, confirm, portfolio, close)
+// against a $1,000 practice balance, with live Phoenix prices where Phoenix has them. Nothing is signed or sent. It is
+// always called paper trading where it matters (the ticket, the confirm button, Portfolio). Other matchups are real.
 import type { AccountSnapshot, Positions } from "../../domain/contracts";
 import type { TraderState } from "../../infrastructure/phoenix/trader-state-adapter";
 import type { LiveBook, LiveStats, StreamSnapshot } from "../../infrastructure/phoenix/stream-adapter";
 
-export const DEMO = { long: "NVDA", short: "AMD", collateralUsd: 1_000, address: "demo" } as const;
-/** Shown beside a "Demo" badge wherever the demo matchup appears. */
-export const DEMO_NOTE = "A sample Phoenix account with $1,000. Prices are live from Phoenix; nothing is signed or sent to Solana.";
+export const DEMO = { collateralUsd: 1_000, address: "paper" } as const;
+/** Matchups that trade on paper, in either order (so "Swap" keeps working). */
+export const PAPER_PAIRS: [string, string][] = [["NVDA", "AMD"], ["BTC", "ETH"]];
+export const DEMO_SYMBOLS = [...new Set(PAPER_PAIRS.flat())];
 
-/** Is this the demo matchup, in either order? (Both orders are demo, so "Swap" keeps working.) */
 export const isDemoPair = (a: string, b: string) => {
-  const s = new Set([a.toUpperCase(), b.toUpperCase()]);
-  return s.size === 2 && s.has(DEMO.long) && s.has(DEMO.short);
+  const x = a.toUpperCase(), y = b.toUpperCase();
+  return PAPER_PAIRS.some(([l, s]) => (x === l && y === s) || (x === s && y === l));
 };
-export const isDemoSymbol = (s: string) => s.toUpperCase() === DEMO.long || s.toUpperCase() === DEMO.short;
 
-/** Used only if Phoenix hasn't sent a price for a demo market at all. */
-const FALLBACK_MARK: Record<string, number> = { NVDA: 180, AMD: 160 };
+/** Progress labels for paper trades: no wallet and no Solana, so those words don't appear. */
+export const PAPER_STEP_LABEL: Record<string, string | null> = {
+  idle: null, checking: "Checking the trade…", reviewing: null, signing: "Confirming…", sending: "Placing paper trade…", verifying: "Updating positions…",
+};
+
+/** Used only if Phoenix hasn't sent a price for a paper market at all. */
+const FALLBACK_MARK: Record<string, number> = { NVDA: 180, AMD: 160, BTC: 90_000, ETH: 3_000 };
 
 /** A deep, tight book around `mark`, for when Phoenix's own book is empty (stock markets outside US hours). */
 function bookAround(mark: number, at: number): LiveBook {
@@ -30,9 +34,9 @@ function bookAround(mark: number, at: number): LiveBook {
  * The live snapshot with the demo markets made usable at any hour: Phoenix's book when it has both sides, otherwise
  * one built around the mark price. Always fresh, so the demo never waits on a quiet market.
  */
-export function demoFeed(live: StreamSnapshot, now: number): StreamSnapshot {
+export function demoFeed(live: StreamSnapshot, now: number, symbols: string[] = DEMO_SYMBOLS): StreamSnapshot {
   const books = { ...live.books }, stats = { ...live.stats };
-  for (const s of [DEMO.long, DEMO.short]) {
+  for (const s of symbols) {
     const b = live.books[s], st = live.stats[s];
     const mid = b?.bids[0] && b?.asks[0] ? (b.bids[0][0] + b.asks[0][0]) / 2 : null;
     const mark = st?.mark ?? mid ?? FALLBACK_MARK[s];
@@ -58,5 +62,5 @@ export function demoTraderState(marginUsedUsd: number): TraderState {
 export const DEMO_LAMPORTS = 1_000_000_000;
 
 /** A stand-in signature. Never a real one, so it is never linked to an explorer. */
-export const demoSignature = () => `demo-${crypto.randomUUID()}`;
-export const isDemoSignature = (sig: string) => sig.startsWith("demo-");
+export const demoSignature = () => `paper-${crypto.randomUUID()}`;
+export const isDemoSignature = (sig: string) => sig.startsWith("paper-");

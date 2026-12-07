@@ -15,7 +15,7 @@ export const callCardsEnabled = env.VITE_ENABLE_CALL_CARDS === "true";
 
 export const TRADING_MODE_NOTICE: Record<TradingMode, string | null> = {
   enabled: null,
-  simulation_only: "Live trading is off. Trades are simulated against Phoenix, and your wallet is never asked to sign.",
+  simulation_only: null, // the trade button and review say "simulation" where it matters
   close_only: "Opening new pairs is paused. You can still close pairs you hold.",
   disabled: "Trading through Outpace is paused. Your positions stay on Phoenix, where you can manage them directly.",
 };

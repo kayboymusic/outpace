@@ -7,8 +7,8 @@ import { useDemoStore } from "../stores/demoStore";
 import { useExecutionStore } from "../stores/executionStore";
 
 /**
- * The demo matchup's version of useTradeExecution: the same steps and screens, against the sample account.
- * Nothing is built, signed or sent; the pauses stand in for simulation, the wallet and Solana.
+ * Paper trading's version of useTradeExecution: the same steps and screens, against the practice balance.
+ * Nothing is built, signed or sent; the pauses stand in for the checks and settlement.
  */
 export function useDemoExecution() {
   const { setStep, setBusyPair, setNotice, setReview } = useExecutionStore.getState();
@@ -34,10 +34,10 @@ export function useDemoExecution() {
     const sig = demoSignature();
     if (r.kind === "open") {
       save([...pairs, { ...r.pair, openingSignature: sig }]);
-      setNotice({ tone: "done", text: `Pair opened: bought ${r.pair.long.symbol}, sold ${r.pair.short.symbol}. (Demo: nothing was sent.)` });
+      setNotice({ tone: "done", text: `Paper trade opened: bought ${r.pair.long.symbol}, sold ${r.pair.short.symbol}.` });
     } else {
       save(pairs.map((x) => (x.id === r.pair.id ? { ...x, closingSignatures: [...x.closingSignatures, sig], closedAt: Date.now(), closedBy: "outpace" as const } : x)));
-      setNotice({ tone: "done", text: `Closed ${r.pair.long.symbol} / ${r.pair.short.symbol}. (Demo: nothing was sent.)` });
+      setNotice({ tone: "done", text: `Paper trade closed: ${r.pair.long.symbol} / ${r.pair.short.symbol}.` });
     }
     setStep("idle"); setBusyPair(null);
   }, [setBusyPair, setNotice, setReview, setStep]);

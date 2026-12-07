@@ -12,7 +12,6 @@ import { tradePath } from "../../systems/market-registry";
 import { summarizeGap } from "../../systems/pair-analytics";
 import { signedPct } from "../../shared/format";
 import { MarketLogo, MarketPair } from "../../components/ui/MarketLogo";
-import { isDemoPair } from "../../systems/demo";
 
 const SECTIONS = [["problem", "The problem"], ["how", "How it works"], ["why", "Why a pair"], ["compare", "How it's different"], ["not", "What this is not"]] as const;
 const HEADLINE = "Back one market against another.";
@@ -307,7 +306,6 @@ function Hero() {
           <Link className="lp-btn lp-btn-primary lp-btn-lg" to="/matchups">Open the app<Arrow /></Link>
           <a className="lp-btn lp-btn-lg" href="#how">See how it works</a>
         </div>
-        <p className="lp-try"><Link to="/trade/NVDA/AMD">Or try a demo trade: NVIDIA vs AMD</Link>, with a sample account. Nothing is signed or sent.</p>
       </div>
     </div>
   );
@@ -393,7 +391,7 @@ function LiveRow({ view, i }: { view: Extract<MatchupView, { available: true }>;
   const gap = s?.gapPercentagePoints;
   return (
     <tr onClick={() => navigate(to)} data-reveal style={d(i)}>
-      <th scope="row"><span className="lp-match"><MarketPair long={pair.longSymbol} short={pair.shortSymbol} size={30} /><span><Link to={to} onClick={(e) => e.stopPropagation()}>{pair.title}</Link>{isDemoPair(pair.longSymbol, pair.shortSymbol) && <span className="demo-chip lp-demo-chip">Demo</span>}<small>{pair.longSymbol} will beat {pair.shortSymbol}</small></span></span></th>
+      <th scope="row"><span className="lp-match"><MarketPair long={pair.longSymbol} short={pair.shortSymbol} size={30} /><span><Link to={to} onClick={(e) => e.stopPropagation()}>{pair.title}</Link><small>{pair.longSymbol} will beat {pair.shortSymbol}</small></span></span></th>
       <td><span className="lp-sym"><MarketLogo symbol={pair.longSymbol} tone="long" />{pair.longSymbol}</span><small>{s ? signedPct(s.longReturnPct) : long.displayName}</small></td>
       <td><span className="lp-sym"><MarketLogo symbol={pair.shortSymbol} tone="short" />{pair.shortSymbol}</span><small>{s ? signedPct(s.shortReturnPct) : short.displayName}</small></td>
       <td className="lp-num">{gap === undefined ? <span className="lp-dim">{history.status === "loading" ? "…" : "n/a"}</span>

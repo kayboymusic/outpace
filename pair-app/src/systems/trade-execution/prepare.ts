@@ -21,13 +21,14 @@ export function createTradePreparer(deps: { phoenix: PhoenixGateway; accounts: A
     const instructions = await Promise.all(orders.map((o) => buildFullFillOrder(deps.phoenix, wallet, o)));
     const before = await deps.accounts.loadAccount(wallet);
     if (!before) throw new AppError("ACCOUNT_NOT_FOUND", "This wallet doesn't have a Phoenix account yet.");
-    const { value: bh } = await deps.rpc<any>("getLatestBlockhash", [{ commitment: "confirmed" }]);
+    const { value: bh, context } = await deps.rpc<any>("getLatestBlockhash", [{ commitment: "confirmed" }]);
     const build = (computeUnits: number) => compileTransaction({
       feePayer: wallet, instructions, blockhash: bh.blockhash, lastValidBlockHeight: bh.lastValidBlockHeight,
       computeUnits, priorityFeeMicroLamports: policy.priorityFeeMicroLamports,
     });
     // Simulate with the maximum budget to measure real use, then size the final limit from it.
-    const { unitsConsumed } = await simulateAndVerify({ rpc: deps.rpc, transaction: build(policy.maxComputeUnits), traderAddress: before.tradingAccountAddress, before: before.positions, orders });
+    const { unitsConsumed } = await simulateAndVerify({ rpc: deps.rpc, transaction: build(policy.maxComputeUnits), traderAddress: before.tradingAccountAddress,
+      before: before.positions, orders, minContextSlot: context?.slot });
     const units = Math.min(policy.maxComputeUnits, Math.ceil(unitsConsumed * policy.computeMargin));
     const expected = new Map<string, bigint>();
     for (const [id, delta] of expectedChanges(orders)) expected.set(id, (before.positions.get(id) ?? 0n) + delta);

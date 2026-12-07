@@ -8,14 +8,15 @@ import { fetchTraderState } from "../../../src/infrastructure/phoenix/trader-sta
 import { httpRpc } from "../../../src/infrastructure/solana/rpc-adapter";
 import { createTradePreparer } from "../../../src/systems/trade-execution";
 import { closeLegs } from "../../../src/systems/portfolio";
+import { isDemoPair } from "../../../src/systems/demo";
 import type { MarketDefinition, OrderIntent, PairRecord, TrackedLeg } from "../../../src/domain/contracts";
 
 export const RPC = process.env.SOLANA_RPC_URL ?? "https://api.mainnet-beta.solana.com";
 const PHX = "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih";
 const CACHE = "test-results/.e2e-accounts.json";
 const CACHE_MS = 10 * 60_000;
-/** Crypto only: these markets trade every day, so the journeys also run at weekends. */
-const OPEN_PAIRS: [string, string][] = [["SOL", "ETH"], ["BTC", "ETH"], ["BTC", "SOL"], ["ETH", "SOL"], ["SOL", "BTC"], ["ETH", "BTC"]];
+/** Crypto only: these markets trade every day, so the journeys also run at weekends. BTC/ETH is left out: it trades on paper. */
+const OPEN_PAIRS: [string, string][] = [["SOL", "ETH"], ["BTC", "SOL"], ["ETH", "SOL"], ["SOL", "BTC"]];
 
 /** A wallet that can open `long`/`short` (holds neither, may trade, has collateral and SOL for fees). */
 export interface Opener { wallet: string; long: string; short: string }
@@ -71,7 +72,9 @@ export async function findAccounts(): Promise<Accounts> {
           if (!closer && ts.canReduceRisk && acct.positions.size <= 30) {
             const held = [...acct.positions].filter(([id]) => crypto.has(id));
             const longs = held.filter(([, v]) => v > 0n), shorts = held.filter(([, v]) => v < 0n);
-            const unheld = [...crypto.values()].find((m) => !acct.positions.has(m.id) && ["SOL", "ETH", "BTC"].includes(m.symbol));
+            const longSymbol = longs.length ? crypto.get(longs[0][0])?.symbol ?? "" : "";
+            // The "already held" journey opens long vs unheld: never a paper-trading matchup, which skips the real checks.
+            const unheld = [...crypto.values()].find((m) => !acct.positions.has(m.id) && ["SOL", "ETH", "BTC"].includes(m.symbol) && !isDemoPair(longSymbol, m.symbol));
             if (longs.length && shorts.length && unheld) {
               const c: Closer = { wallet: auth, account: acct.tradingAccountAddress,
                 long: leg(crypto.get(longs[0][0])!, longs[0][1]), short: leg(crypto.get(shorts[0][0])!, -shorts[0][1]), unheld: leg(unheld, 1n) };

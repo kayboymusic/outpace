@@ -20,7 +20,7 @@ import { useExecutionStore } from "../../stores/executionStore";
 import { usePortfolioStore } from "../../stores/portfolioStore";
 import { Notice } from "../ui/Notice";
 import { MarketLogo } from "../ui/MarketLogo";
-import { DEMO, DEMO_LAMPORTS, DEMO_NOTE, demoAccount, demoFeed, demoTraderState, isDemoPair } from "../../systems/demo";
+import { DEMO, DEMO_LAMPORTS, PAPER_STEP_LABEL, demoAccount, demoFeed, demoTraderState, isDemoPair } from "../../systems/demo";
 import { useDemoExecution } from "../../hooks/useDemoExecution";
 import { demoPositions, useDemoStore } from "../../stores/demoStore";
 
@@ -32,7 +32,7 @@ export function TradePanel({ long, short }: { long: MarketDefinition; short: Mar
   const demo = isDemoPair(long.symbol, short.symbol);
   const liveFeed = useLiveMarkets([long.symbol, short.symbol], [long.symbol, short.symbol]);
   const now = useNow();
-  const live = demo ? demoFeed(liveFeed, now) : liveFeed;
+  const live = demo ? demoFeed(liveFeed, now, [long.symbol, short.symbol]) : liveFeed;
   const { wallets, account: walletAccount, connectTo } = useWalletSession();
   const { account: realAccount } = useTradingAccount();
   const realPending = usePortfolioStore((s) => s.pending);
@@ -67,7 +67,7 @@ export function TradePanel({ long, short }: { long: MarketDefinition; short: Mar
   const blocked = isBlocked(findings);
   const busy = step !== "idle" || !!pending;
   const live_ = demo || canOpen();
-  const label = (demo && step === "sending" ? "Sending (demo)…" : STEP_LABEL[step]) ?? (pending ? "Waiting for the last trade" : live_ ? "Review trade" : "Review trade (simulation)");
+  const label = (demo ? PAPER_STEP_LABEL[step] : STEP_LABEL[step]) ?? (pending ? "Waiting for the last trade" : live_ ? "Review trade" : "Review trade (simulation)");
 
   function open() {
     if (!ready || !account || (!demo && !walletAccount)) return;
@@ -93,7 +93,7 @@ export function TradePanel({ long, short }: { long: MarketDefinition; short: Mar
 
   return (
     <section className="ticket" aria-labelledby="ticket-title">
-      <h2 id="ticket-title">Your trade</h2>
+      <div className="ticket-head"><h2 id="ticket-title">Your trade</h2>{demo && <span className="paper-chip">Paper trading</span>}</div>
       <div className="ticket-grid">
         <div className="inputs">
           <label className="field">
@@ -113,7 +113,6 @@ export function TradePanel({ long, short }: { long: MarketDefinition; short: Mar
         </div>
 
         <div className="summary">
-          {demo && <p className="demo-flag"><b>Demo</b>{DEMO_NOTE}</p>}
           {openReview ? null : !quote.ok ? <Notice>{quote.message}</Notice> : (
             <dl>
               <div><dt><MarketLogo symbol={long.symbol} tone="long" />Buy {long.symbol}</dt><dd>{units(lotsToUnits(quote.longLots, long.lotDecimals))} {long.symbol} at about {price(quote.longFill.avg)}<small>{usd(quote.longUsd)}, no higher than {price(quote.longFill.limit)}</small></dd></div>
@@ -130,7 +129,7 @@ export function TradePanel({ long, short }: { long: MarketDefinition; short: Mar
                 ? <Notice key={i} tone="warning">{f.message} Add some at <a href="https://phoenix.trade" target="_blank" rel="noreferrer">phoenix.trade</a> before trading.</Notice>
                 : <Notice key={i} tone={f.severity === "warning" ? "warning" : "info"}>{f.message}</Notice>
           ))}
-          {account && account.collateralUsd > 0 && <p className="collateral">USDC collateral in Phoenix: {usd(account.collateralUsd)}</p>}
+          {account && account.collateralUsd > 0 && <p className="collateral">{demo ? "Practice balance" : "USDC collateral in Phoenix"}: {usd(account.collateralUsd)}</p>}
 
           {!walletAccount && !demo ? (
             <div className="connect">

@@ -14,7 +14,7 @@ const sol = (lamports: number) => `${(lamports / 1e9).toFixed(6).replace(/0+$/, 
  */
 export function TradeReview({ review, live, busy, onConfirm, onCancel, onRefresh, demo = false }: {
   review: Review; live: boolean; busy: boolean; onConfirm: () => void; onCancel: () => void; onRefresh: () => void;
-  /** The demo matchup: same screen, but it says nothing is simulated, signed or sent. */
+  /** A paper trade: the same screen, without the claims about simulation, the wallet and Solana fees. */
   demo?: boolean;
 }) {
   const now = useNow(500);
@@ -27,7 +27,7 @@ export function TradeReview({ review, live, busy, onConfirm, onCancel, onRefresh
   return (
     <section className="review" aria-labelledby="review-title">
       <h3 id="review-title" ref={heading} tabIndex={-1}>{title}</h3>
-      {demo ? <p className="demo-flag"><b>Demo</b>Live Phoenix prices with a sample account. Confirming won't open your wallet or send anything.</p>
+      {demo ? <p className="fine">Checked against live Phoenix prices just now: both sides fill at these limits.</p>
         : <p className="fine">Simulated against Phoenix just now: {review.kind === "open" ? "both sides would fill" : "these positions would close"} at these limits.</p>}
       <dl>
         {f.legs.map((l) => (
@@ -39,11 +39,11 @@ export function TradeReview({ review, live, busy, onConfirm, onCancel, onRefresh
         ))}
         {f.grossUsd !== null && <div><dt>Total exposure</dt><dd>{usd(f.grossUsd)}<small>Both sides added together</small></dd></div>}
         {review.kind === "open" && <div><dt>Margin</dt><dd>{f.estimatedMarginUsd === null ? "Checked by Phoenix" : `About ${usd(f.estimatedMarginUsd)}`}
-          <small>{f.availableCollateralUsd === null ? "Available collateral is loading" : `${usd(f.availableCollateralUsd)} available in Phoenix`}</small></dd></div>}
+          <small>{f.availableCollateralUsd === null ? "Available collateral is loading" : `${usd(f.availableCollateralUsd)} available${demo ? " in your practice balance" : " in Phoenix"}`}</small></dd></div>}
         {f.feesUsd !== null && <div><dt>Trading fees</dt><dd>{usd(f.feesUsd)}<small>Charged by Phoenix when the orders fill</small></dd></div>}
         {review.kind === "open" && f.fundingPerDayUsd === null && <div><dt>Funding</dt><dd>Unavailable<small>Funding rates hadn't loaded when this was checked</small></dd></div>}
         {f.fundingPerDayUsd !== null && <div><dt>Funding</dt><dd>{Math.abs(f.fundingPerDayUsd) < 0.005 ? "Less than $0.01 a day" : f.fundingPerDayUsd > 0 ? `You pay about ${usd(f.fundingPerDayUsd)} a day` : `You receive about ${usd(-f.fundingPerDayUsd)} a day`}<small>Estimate at today's rates</small></dd></div>}
-        <div><dt>Network fee</dt><dd>Up to {sol(review.prepared.maxNetworkFeeLamports)}<small>Paid to Solana even if the trade fails</small></dd></div>
+        {!demo && <div><dt>Network fee</dt><dd>Up to {sol(review.prepared.maxNetworkFeeLamports)}<small>Paid to Solana even if the trade fails</small></dd></div>}
       </dl>
 
       {!status.ok ? (
@@ -56,7 +56,7 @@ export function TradeReview({ review, live, busy, onConfirm, onCancel, onRefresh
         </>
       ) : live ? (
         <div className="review-actions">
-          <button className="primary go" onClick={onConfirm} disabled={busy} aria-describedby="review-timer">{demo ? "Confirm and sign (demo)" : "Confirm and sign in wallet"}</button>
+          <button className="primary go" onClick={onConfirm} disabled={busy} aria-describedby="review-timer">{demo ? "Confirm paper trade" : "Confirm and sign in wallet"}</button>
           <button className="quiet" onClick={onCancel} disabled={busy}>Cancel</button>
           <small id="review-timer" className="fine" aria-live="off">Prices held for {status.secondsLeft} {status.secondsLeft === 1 ? "second" : "seconds"}.</small>
         </div>

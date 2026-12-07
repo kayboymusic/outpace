@@ -1,9 +1,6 @@
-import { existsSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 // No wallet is installed in the test browser: every page must still work for public browsing (spec §1.3).
-// The dev server is in simulation mode unless .env.local turns live trading on (as for a signed live test).
-const liveTrading = existsSync(".env.local") && /VITE_TRADING_MODE=enabled/.test(readFileSync(".env.local", "utf8"));
 
 test("the landing page explains Outpace, shows live matchups and leads into the app", async ({ page }) => {
   await page.goto("/");
@@ -25,7 +22,7 @@ test("matchups load without a wallet", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Back one market against another.");
   await expect(page.getByRole("link", { name: "NVIDIA vs AMD" })).toBeVisible();
   await expect(page.getByText(/Not tradable here: GOLD and WTIOIL/)).toBeVisible();
-  await expect(page.getByRole("status").filter({ hasText: "Live trading is off" })).toHaveCount(liveTrading ? 0 : 1);
+  await expect(page.getByText("Live trading is off")).toHaveCount(0); // no banner; the trade button says "simulation" instead
 });
 
 test("matchup cards show the last 24 hours", async ({ page }) => {
@@ -143,7 +140,7 @@ test("a connected wallet without a Phoenix account is told what to do, and nothi
   await expect(page.getByRole("button", { name: /Review trade/ })).toBeDisabled();
   expect(await page.evaluate(() => (window as any).__signRequested ?? false)).toBe(false);
 });
-test("a connected wallet without a Phoenix account can still run the demo matchup, and is never asked to sign", async ({ page }) => {
+test("a connected wallet without a Phoenix account can still paper trade NVDA vs AMD, and is never asked to sign", async ({ page }) => {
   await page.addInitScript(() => {
     const account = { address: "6X9Fq2JToYAkzVKnBXN3pAVS3UhuVQhXwafWBegqu2Wq", publicKey: new Uint8Array(32), chains: ["solana:mainnet"], features: ["solana:signTransaction"] };
     const wallet = { version: "1.0.0", name: "Test Wallet", icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8'/%3E%3C/svg%3E", chains: ["solana:mainnet"], accounts: [],
@@ -158,8 +155,8 @@ test("a connected wallet without a Phoenix account can still run the demo matchu
   await expect(review).toBeEnabled({ timeout: 30_000 });
   await expect(page.getByText(/doesn't have a Phoenix account yet/)).toHaveCount(0);
   await review.click();
-  await page.getByRole("button", { name: "Confirm and sign (demo)" }).click();
-  await expect(page.getByText(/Pair opened: bought NVDA, sold AMD/)).toBeVisible({ timeout: 15_000 });
+  await page.getByRole("button", { name: "Confirm paper trade" }).click();
+  await expect(page.getByText(/Paper trade opened: bought NVDA, sold AMD/)).toBeVisible({ timeout: 15_000 });
   expect(await page.evaluate(() => (window as any).__signRequested ?? false)).toBe(false);
 });
 
@@ -210,29 +207,32 @@ test("wallet menus open only when clicked, and close after connecting or disconn
   await expect(menuItem("Wallet B")).toHaveCount(0);
 });
 
-test("the NVDA vs AMD demo runs the whole flow without a wallet, labelled, and sends nothing", async ({ page }) => {
+test("paper trading on BTC vs ETH runs the whole flow without a wallet, is tagged, sends nothing, and resets", async ({ page }) => {
   const sends: string[] = [];
   await page.route("**/api/rpc", async (route) => {
     const { method } = route.request().postDataJSON() as { method: string };
     if (method === "sendTransaction" || method === "simulateTransaction") sends.push(method);
     return route.continue();
   });
-  await page.goto("/trade/NVDA/AMD");
-  await expect(page.getByText(/sample Phoenix account with \$1,000/).first()).toBeVisible();
+  await page.goto("/trade/BTC/ETH");
+  await expect(page.getByText("Paper trading", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Practice balance: \$1,000/)).toBeVisible();
   const reviewButton = page.getByRole("button", { name: "Review trade", exact: true });
   await expect(reviewButton).toBeEnabled({ timeout: 30_000 });
   await reviewButton.click();
   await expect(page.getByRole("heading", { name: "Review your trade" })).toBeVisible();
-  await expect(page.getByText(/Confirming won't open your wallet/)).toBeVisible();
-  await page.getByRole("button", { name: "Confirm and sign (demo)" }).click();
-  await expect(page.getByText("Pair opened: bought NVDA, sold AMD. (Demo: nothing was sent.)")).toBeVisible({ timeout: 15_000 });
+  await page.getByRole("button", { name: "Confirm paper trade" }).click();
+  await expect(page.getByText("Paper trade opened: bought BTC, sold ETH.")).toBeVisible({ timeout: 15_000 });
 
   await page.getByRole("link", { name: "Portfolio" }).first().click();
-  const card = page.getByRole("listitem").filter({ hasText: "NVDA over AMD" }).first();
+  await expect(page.getByRole("heading", { name: "Paper trades" })).toBeVisible();
+  const card = page.getByRole("listitem").filter({ hasText: "BTC over ETH" }).first();
   await expect(card.getByText("Open", { exact: true })).toBeVisible({ timeout: 15_000 });
   await card.getByRole("button", { name: "Review: close both" }).click();
-  await page.getByRole("button", { name: "Confirm and sign (demo)" }).click({ timeout: 15_000 });
-  await expect(page.getByText("Closed NVDA / AMD. (Demo: nothing was sent.)")).toBeVisible({ timeout: 15_000 });
-  await expect(page.getByText(/\(demo\)$/).first()).toBeVisible(); // moved to the demo history
+  await page.getByRole("button", { name: "Confirm paper trade" }).click({ timeout: 15_000 });
+  await expect(page.getByText("Paper trade closed: BTC / ETH.")).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText(/\(paper\)$/).first()).toBeVisible(); // moved to paper history
+  await page.getByRole("button", { name: "Reset paper trades" }).click();
+  await expect(page.getByRole("heading", { name: "Paper trades" })).toHaveCount(0); // a clean slate for the next run
   expect(sends).toEqual([]);
 });
