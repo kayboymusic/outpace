@@ -89,8 +89,9 @@ export function GapChart({ buy, sell, points, rangeLabel }: Props) {
           {/* Where the buy line is higher, shade blue; where the sell line is higher, shade orange. */}
           <path className="wash-long" d={toEdge("a", bottom)} clipPath={`url(#${id}-above-sell)`} />
           <path className="wash-short" d={toEdge("b", bottom)} clipPath={`url(#${id}-above-buy)`} />
-          <path className="line line-short" d={line("b")} />
-          <path className="line line-long" d={line("a")} />
+          {/* pathLength lets the lines draw themselves in (app.css) */}
+          <path className="line line-short" pathLength={1} d={line("b")} />
+          <path className="line line-long" pathLength={1} d={line("a")} />
           {hover !== null && <line className="crosshair" x1={X(i)} x2={X(i)} y1={top} y2={bottom} />}
           <circle className="dot dot-short" cx={X(i)} cy={Y(h.b)} r={4.5} />
           <circle className="dot dot-long" cx={X(i)} cy={Y(h.a)} r={4.5} />

@@ -1,35 +1,45 @@
 /*
- * Design tokens (spec §6). Blue marks the market you buy (long) and orange the market you sell (short);
- * they never mean "price up" or "price down". Both pass the colour-blind and 3:1 contrast checks on both canvases.
- * Dark mode uses a lighter blue for link text and focus rings, which need 4.5:1.
+ * Design tokens, shared with the landing page. Blue marks the market you buy (long) and orange the market you sell
+ * (short); they never mean "price up" or "price down". Purple is the action colour: buttons, links, focus and the
+ * "you are here" marks. Space Grotesk for headings, Inter for everything else.
  */
 :root {
-  --canvas: #F4F6F9; --surface: #FFFFFF; --ink: #172033; --ink-2: #4A5570; --line: #DCE2EB; --line-strong: #B9C2D0;
-  --long: #2563EB; --short: #C65D13; --link: #1D4ED8;
+  --canvas: #FCFCFC; --surface: #FFFFFF; --soft: #F5F5F5; --ink: #1A1A1A; --ink-2: #6B6B6B; --line: #E4E4E4; --line-strong: #CFCFCF;
+  --long: #2563EB; --short: #C65D13;
+  --accent: #6D28D9; --accent-hover: #5B21B6; --accent-text: #6D28D9; --accent-soft: rgb(109 40 217 / 0.07); --accent-wash: rgb(124 58 237 / 0.13);
+  --link: var(--accent-text);
   --wash-long: rgb(37 99 235 / 0.11); --wash-short: rgb(198 93 19 / 0.12);
   --error-bg: #FDECEA; --error-ink: #8A1C12; --done-bg: #E7F4EC; --done-ink: #14532D;
-  --warning-bg: #FDF3E2; --warning-ink: #7A3E06; --info-bg: #EAEFF6;
-  --primary: #172033; --on-primary: #FFFFFF;
-  --radius-input: 8px; --radius-card: 12px; --radius-modal: 16px;
-  --space: 4px; --touch: 44px; --max-width: 1440px; --content-width: 1120px;
-  --font: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --warning-bg: #FDF3E2; --warning-ink: #7A3E06; --info-bg: #F3F3F4;
+  --primary: var(--accent); --on-primary: #FFFFFF;
+  --good: #15803D; --bad: #B42318;
+  --radius-input: 6px; --radius-card: 8px; --radius-modal: 10px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 14px 28px -14px rgb(0 0 0 / 0.16);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --space: 4px; --touch: 44px; --max-width: 1440px; --content-width: 1224px;
+  --font: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --canvas: #0B1220; --surface: #151E2D; --ink: #F1F5F9; --ink-2: #A3AEC2; --line: #26324A; --line-strong: #3B4A68;
-    --link: #7AA2F7; --wash-long: rgb(37 99 235 / 0.2); --wash-short: rgb(198 93 19 / 0.2);
+    --canvas: #0E0F11; --surface: #15171A; --soft: #1B1D21; --ink: #EDEDED; --ink-2: #9A9CA1; --line: #26292E; --line-strong: #3A3E45;
+    --accent: #7C3AED; --accent-hover: #8B5CF6; --accent-text: #A78BFA; --accent-soft: rgb(167 139 250 / 0.1); --accent-wash: rgb(139 92 246 / 0.18);
+    --wash-long: rgb(37 99 235 / 0.2); --wash-short: rgb(198 93 19 / 0.2);
     --error-bg: #3A1D22; --error-ink: #FFB4A9; --done-bg: #13302A; --done-ink: #A7E3C1;
-    --warning-bg: #352614; --warning-ink: #F6C98B; --info-bg: #1C2740;
-    --primary: #F1F5F9; --on-primary: #0B1220;
+    --warning-bg: #352614; --warning-ink: #F6C98B; --info-bg: #1B1D21;
+    --good: #4ADE80; --bad: #F97066;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 28px -14px rgb(0 0 0 / 0.6);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --canvas: #0B1220; --surface: #151E2D; --ink: #F1F5F9; --ink-2: #A3AEC2; --line: #26324A; --line-strong: #3B4A68;
-  --link: #7AA2F7; --wash-long: rgb(37 99 235 / 0.2); --wash-short: rgb(198 93 19 / 0.2);
+  --canvas: #0E0F11; --surface: #15171A; --soft: #1B1D21; --ink: #EDEDED; --ink-2: #9A9CA1; --line: #26292E; --line-strong: #3A3E45;
+  --accent: #7C3AED; --accent-hover: #8B5CF6; --accent-text: #A78BFA; --accent-soft: rgb(167 139 250 / 0.1); --accent-wash: rgb(139 92 246 / 0.18);
+  --wash-long: rgb(37 99 235 / 0.2); --wash-short: rgb(198 93 19 / 0.2);
   --error-bg: #3A1D22; --error-ink: #FFB4A9; --done-bg: #13302A; --done-ink: #A7E3C1;
-  --warning-bg: #352614; --warning-ink: #F6C98B; --info-bg: #1C2740;
-  --primary: #F1F5F9; --on-primary: #0B1220;
+  --warning-bg: #352614; --warning-ink: #F6C98B; --info-bg: #1B1D21;
+  --good: #4ADE80; --bad: #F97066;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 28px -14px rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }

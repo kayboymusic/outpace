@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode, type RefObject } from "react";
 import { Link, useNavigate } from "react-router";
-import "@fontsource-variable/space-grotesk";
-import "@fontsource-variable/inter";
 import "../../styles/landing.css";
 import { CURATED_PAIRS } from "../../config/curated-pairs";
 import { GapSparkline } from "../../components/charts/GapSparkline";
