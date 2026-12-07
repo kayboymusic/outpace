@@ -15,6 +15,8 @@ test("the landing page explains Outpace, shows live matchups and leads into the 
   await expect(page.getByRole("heading", { name: /Four steps for you/ })).toBeVisible();
   await page.getByRole("link", { name: "Open the app" }).first().click();
   await expect(page).toHaveURL(/\/matchups$/);
+  // The URL changes before the app's code finishes loading; wait for the matchups page itself, not the landing's table.
+  await expect(page.getByLabel("Search matchups")).toBeVisible();
   await expect(page.getByRole("link", { name: "NVIDIA vs AMD" })).toBeVisible();
 });
 
