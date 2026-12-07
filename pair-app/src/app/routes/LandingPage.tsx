@@ -294,7 +294,7 @@ function Hero() {
     <div className="lp-hero" ref={ref} onPointerMove={move} onPointerLeave={leave}>
       <HeroStory />
       <div className="lp-hero-text">
-        <p className="lp-badge"><Mark /><span><b>Built for Solana's Perps and Prediction Markets hackathon</b>Trades live on Phoenix perps</span></p>
+        <p className="lp-badge"><Mark /><span><b>Built for Solana's Perps and Prediction Markets hackathon</b>One-signature pair trades on Phoenix perps</span></p>
         <h1 aria-label={HEADLINE}>
           {HEADLINE.split(" ").map((w, i) => <span key={i}>{i > 0 && " "}<span className="lp-word" style={{ "--i": i } as CSSProperties} aria-hidden="true">{w}</span></span>)}
         </h1>
