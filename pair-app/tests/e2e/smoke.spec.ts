@@ -10,6 +10,7 @@ test("the landing page explains Outpace, shows live matchups and leads into the 
   await page.getByText("Is Outpace audited?").click();
   await expect(page.getByText(/It's a hackathon prototype/)).toBeVisible();
   await expect(page.getByRole("heading", { name: /Four steps for you/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Try a paper trade: Bitcoin vs Ethereum" })).toHaveAttribute("href", "/trade/BTC/ETH");
   await page.getByRole("link", { name: "Open the app" }).first().click();
   await expect(page).toHaveURL(/\/matchups$/);
   // The URL changes before the app's code finishes loading; wait for the matchups page itself, not the landing's table.

@@ -306,6 +306,7 @@ function Hero() {
           <Link className="lp-btn lp-btn-primary lp-btn-lg" to="/matchups">Open the app<Arrow /></Link>
           <a className="lp-btn lp-btn-lg" href="#how">See how it works</a>
         </div>
+        <p className="lp-try"><Link to="/trade/BTC/ETH">Try a paper trade: Bitcoin vs Ethereum</Link> with a $1,000 practice balance. No wallet needed.</p>
       </div>
     </div>
   );

@@ -447,3 +447,7 @@
 .lp-match > span:last-child { display: grid; }
 .lp-f-head .mlogo { margin-right: 2px; }
 
+
+.lp-try { margin-top: 18px; font-size: 14px; color: var(--mute); animation: lp-rise 0.9s var(--ease-out) 0.65s backwards; }
+.lp-try a { color: var(--accent-text); font-weight: 600; text-underline-offset: 3px; }
+.lp-try a:hover { text-decoration-thickness: 2px; }
