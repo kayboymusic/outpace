@@ -19,6 +19,7 @@ import { lotsToUnits, quoteOpen } from "../../systems/trade-quote";
 import { useExecutionStore } from "../../stores/executionStore";
 import { usePortfolioStore } from "../../stores/portfolioStore";
 import { Notice } from "../ui/Notice";
+import { MarketLogo } from "../ui/MarketLogo";
 
 /** Size, price limit, live quote and the one button that opens the pair (spec §5.3–5.4). */
 export function TradePanel({ long, short }: { long: MarketDefinition; short: MarketDefinition }) {
@@ -98,8 +99,8 @@ export function TradePanel({ long, short }: { long: MarketDefinition; short: Mar
         <div className="summary">
           {openReview ? null : !quote.ok ? <Notice>{quote.message}</Notice> : (
             <dl>
-              <div><dt><i className="key key-long" />Buy {long.symbol}</dt><dd>{units(lotsToUnits(quote.longLots, long.lotDecimals))} {long.symbol} at about {price(quote.longFill.avg)}<small>{usd(quote.longUsd)}, no higher than {price(quote.longFill.limit)}</small></dd></div>
-              <div><dt><i className="key key-short" />Sell {short.symbol}</dt><dd>{units(lotsToUnits(quote.shortLots, short.lotDecimals))} {short.symbol} at about {price(quote.shortFill.avg)}<small>{usd(quote.shortUsd)}, no lower than {price(quote.shortFill.limit)}</small></dd></div>
+              <div><dt><MarketLogo symbol={long.symbol} tone="long" />Buy {long.symbol}</dt><dd>{units(lotsToUnits(quote.longLots, long.lotDecimals))} {long.symbol} at about {price(quote.longFill.avg)}<small>{usd(quote.longUsd)}, no higher than {price(quote.longFill.limit)}</small></dd></div>
+              <div><dt><MarketLogo symbol={short.symbol} tone="short" />Sell {short.symbol}</dt><dd>{units(lotsToUnits(quote.shortLots, short.lotDecimals))} {short.symbol} at about {price(quote.shortFill.avg)}<small>{usd(quote.shortUsd)}, no lower than {price(quote.shortFill.limit)}</small></dd></div>
               <div><dt>Trading fees to open</dt><dd>{usd(quote.feesUsd)}<small>About the same again to close</small></dd></div>
               <div><dt>Funding</dt><dd>{quote.fundingPerDayUsd === null ? (live.stats[long.symbol] && live.stats[short.symbol] ? "Unavailable" : "Loading…") : Math.abs(quote.fundingPerDayUsd) < 0.005 ? "Less than $0.01 a day" : quote.fundingPerDayUsd > 0 ? `You pay about ${usd(quote.fundingPerDayUsd)} a day` : `You receive about ${usd(-quote.fundingPerDayUsd)} a day`}<small>Estimate at today's rates, which change every hour</small></dd></div>
             </dl>

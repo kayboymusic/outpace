@@ -20,6 +20,7 @@ import { isActive, newlyClosed, reconcilePairs, summarize, untrackedPositions, v
 import { lotsToUnits } from "../../systems/trade-quote";
 import { STEP_LABEL, useExecutionStore } from "../../stores/executionStore";
 import { usePortfolioStore } from "../../stores/portfolioStore";
+import { MarketLogo, MarketPair } from "../../components/ui/MarketLogo";
 
 const explorer = (sig: string) => `https://solscan.io/tx/${sig}`;
 const date = (t: number) => new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -94,7 +95,7 @@ export function PortfolioPage() {
 
       {pending?.kind === "open" && (
         <ul><li className="pair status-pending_open">
-          <div className="pair-head"><div className="pair-name"><i className="key key-long" />{pending.pair.long.symbol} <span>over</span> <i className="key key-short" />{pending.pair.short.symbol}</div><span className="badge">Opening</span></div>
+          <div className="pair-head"><div className="pair-name"><MarketLogo symbol={pending.pair.long.symbol} tone="long" size={24} />{pending.pair.long.symbol} <span>over</span> <MarketLogo symbol={pending.pair.short.symbol} tone="short" size={24} />{pending.pair.short.symbol}</div><span className="badge">Opening</span></div>
           <p className="pair-state">Sent to Solana. Waiting for confirmation, then Outpace checks both positions. <a href={explorer(pending.signature)} target="_blank" rel="noreferrer">View transaction</a></p>
         </li></ul>
       )}
@@ -126,7 +127,7 @@ export function PortfolioPage() {
           <ul className="history-list">
             {history.map((r) => (
               <li key={r.pair.id}>
-                <div><b>{r.pair.long.symbol} over {r.pair.short.symbol}</b><span className="muted"> opened {date(r.pair.openedAt)}, {r.status === "closed" ? "closed in Outpace" : "closed outside Outpace"}</span></div>
+                <div><MarketPair long={r.pair.long.symbol} short={r.pair.short.symbol} size={22} /> <b>{r.pair.long.symbol} over {r.pair.short.symbol}</b><span className="muted"> opened {date(r.pair.openedAt)}, {r.status === "closed" ? "closed in Outpace" : "closed outside Outpace"}</span></div>
                 <div className="history-links">
                   {r.pair.openingSignature && <a href={explorer(r.pair.openingSignature)} target="_blank" rel="noreferrer">Opening transaction</a>}
                   {r.pair.closingSignatures.map((s, i) => <a key={s} href={explorer(s)} target="_blank" rel="noreferrer">Closing transaction{r.pair.closingSignatures.length > 1 ? ` ${i + 1}` : ""}</a>)}
@@ -158,7 +159,7 @@ function OtherPositions({ untracked, indexes, stats }: {
     <table className="legs untracked">
       <thead><tr><th scope="col">Market</th><th scope="col">Side</th><th scope="col">Size</th><th scope="col">Value</th></tr></thead>
       <tbody>{list.map((r) => (
-        <tr key={r.assetId}><th scope="row">{r.symbol}</th><td>{r.lots > 0n ? "Long" : "Short"}</td><td>{r.size === null ? "…" : units(r.size)}</td><td>{r.value === null ? "…" : usd(r.value)}</td></tr>
+        <tr key={r.assetId}><th scope="row"><MarketLogo symbol={r.symbol} />{r.symbol}</th><td>{r.lots > 0n ? "Long" : "Short"}</td><td>{r.size === null ? "…" : units(r.size)}</td><td>{r.value === null ? "…" : usd(r.value)}</td></tr>
       ))}</tbody>
     </table>
   );

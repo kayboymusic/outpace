@@ -10,6 +10,7 @@ import type { PairValue, ReconciledPair } from "../../systems/portfolio";
 import { evaluateClosing, isBlocked } from "../../systems/risk-management";
 import { usePairSinceOpen } from "../../hooks/usePairSinceOpen";
 import { GapSparkline } from "../charts/GapSparkline";
+import { MarketLogo } from "../ui/MarketLogo";
 
 const STATUS_LABEL: Record<ReconciledPair["status"], string> = {
   pending_open: "Opening", open: "Open", imbalanced: "Changed outside Outpace", unhedged: "One side only",
@@ -40,7 +41,7 @@ export function PairPositionCard({ r, value, stats, now, busy, busyLabel, trader
   return (
     <li className={`pair status-${status}`}>
       <div className="pair-head">
-        <div className="pair-name"><i className="key key-long" />{pair.long.symbol} <span>over</span> <i className="key key-short" />{pair.short.symbol}</div>
+        <div className="pair-name"><MarketLogo symbol={pair.long.symbol} tone="long" size={24} />{pair.long.symbol} <span>over</span> <MarketLogo symbol={pair.short.symbol} tone="short" size={24} />{pair.short.symbol}</div>
         <span className="badge">{STATUS_LABEL[status]}</span>
       </div>
       <div className="pair-pnl">{value.pnlUsd === null ? "…" : usd(value.pnlUsd)}<small>Estimated P&amp;L, before fees and funding</small></div>
@@ -52,7 +53,7 @@ export function PairPositionCard({ r, value, stats, now, busy, busyLabel, trader
           <tbody>
             {value.legs.map((l) => (
               <tr key={l.symbol}>
-                <th scope="row"><i className={`key key-${l.side}`} />{l.side === "long" ? "Long" : "Short"} {l.symbol}</th>
+                <th scope="row"><MarketLogo symbol={l.symbol} tone={l.side} />{l.side === "long" ? "Long" : "Short"} {l.symbol}</th>
                 <td>{units(l.units)}</td><td>{price(l.entry)}</td><td>{l.mark === null ? "…" : price(l.mark)}</td><td>{l.pnlUsd === null ? "…" : usd(l.pnlUsd)}</td>
               </tr>
             ))}

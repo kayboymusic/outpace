@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { GapPoint } from "../../domain/contracts";
 import { niceTicks } from "../../shared/chart-scale";
+import { MarketLogo } from "../ui/MarketLogo";
 
 /** `points` is null when the two markets don't share enough history: shown as unavailable, never as zero. */
 type Props = { buy: string; sell: string; points: GapPoint[] | null; rangeLabel: string };
@@ -60,8 +61,8 @@ export function GapChart({ buy, sell, points, rangeLabel }: Props) {
       </figcaption>
       {/* On narrow screens there's no room for end labels beside the lines, so the latest values sit in the legend. */}
       <div className="legend" aria-hidden="true">
-        <span><i className="key key-long" />{buy}, the market you buy{narrow && <b className="legend-value">{pct(last.a)}</b>}</span>
-        <span><i className="key key-short" />{sell}, the market you sell{narrow && <b className="legend-value">{pct(last.b)}</b>}</span>
+        <span><i className="key key-long" /><MarketLogo symbol={buy} size={18} />{buy}, the market you buy{narrow && <b className="legend-value">{pct(last.a)}</b>}</span>
+        <span><i className="key key-short" /><MarketLogo symbol={sell} size={18} />{sell}, the market you sell{narrow && <b className="legend-value">{pct(last.b)}</b>}</span>
       </div>
       <div className="chart-box" ref={box}
         tabIndex={0} role="img" aria-roledescription="interactive chart"

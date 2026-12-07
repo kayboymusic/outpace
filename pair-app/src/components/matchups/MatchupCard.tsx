@@ -5,9 +5,10 @@ import { summarizeGap } from "../../systems/pair-analytics";
 import { gapPoints, signedPct } from "../../shared/format";
 import { usePairHistory } from "../../hooks/usePairHistory";
 import { GapSparkline } from "../charts/GapSparkline";
+import { MarketLogo, MarketPair } from "../ui/MarketLogo";
 
 const Sentence = ({ long, short }: { long: string; short: string }) => (
-  <span className="card-sentence"><b className="sym-long">{long}</b> will beat <b className="sym-short">{short}</b></span>
+  <span className="card-sentence"><MarketLogo symbol={long} size="0.9em" /><b className="sym-long">{long}</b> will beat <MarketLogo symbol={short} size="0.9em" /><b className="sym-short">{short}</b></span>
 );
 
 /** A curated matchup with its last-24-hours gap (DISC-03). The whole card links to the trade page. */
@@ -15,7 +16,7 @@ export function MatchupCard({ view }: { view: MatchupView }) {
   const { pair } = view;
   if (!view.available) return (
     <li className="card unavailable">
-      <h3>{pair.title}</h3>
+      <div className="card-head"><MarketPair long={pair.longSymbol} short={pair.shortSymbol} /><h3>{pair.title}</h3></div>
       <Sentence long={pair.longSymbol} short={pair.shortSymbol} />
       <p className="card-desc">{pair.description}</p>
       <p className="card-reason">Not tradable here: {view.reason}</p>
@@ -23,7 +24,7 @@ export function MatchupCard({ view }: { view: MatchupView }) {
   );
   return (
     <li className="card">
-      <h3><Link to={tradePath(pair.longSymbol, pair.shortSymbol)}>{pair.title}</Link></h3>
+      <div className="card-head"><MarketPair long={pair.longSymbol} short={pair.shortSymbol} /><h3><Link to={tradePath(pair.longSymbol, pair.shortSymbol)}>{pair.title}</Link></h3></div>
       <Sentence long={pair.longSymbol} short={pair.shortSymbol} />
       <CardGap long={pair.longSymbol} short={pair.shortSymbol} />
       <p className="card-desc">{pair.description}</p>

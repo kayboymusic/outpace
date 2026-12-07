@@ -22,6 +22,14 @@ describe("market registry (INT-001)", () => {
     expect(() => normalizeMarkets([{ ...rawMarkets[0], takerFee: 5 }])).toThrow(); // a 500% fee is not data, it's an error
     expect(() => normalizeMarkets("nope")).toThrow();
   });
+  it("keeps market logos only from Phoenix's CDN over HTTPS", () => {
+    const logo = (logoUri: string) => normalizeMarkets([{ ...rawMarkets[0], metadata: { ...rawMarkets[0].metadata, logoUri } }])[0].logoUri;
+    expect(logo("https://phoenixcdn.trade/logos/NVDA/abc.svg")).toBe("https://phoenixcdn.trade/logos/NVDA/abc.svg");
+    expect(logo("http://phoenixcdn.trade/logos/NVDA/abc.svg")).toBeNull();
+    expect(logo("https://phoenixcdn.trade.example.com/x.svg")).toBeNull();
+    expect(logo("javascript:alert(1)")).toBeNull();
+    expect(normalizeMarkets([{ ...rawMarkets[0], metadata: { ...rawMarkets[0].metadata, logoUri: undefined } }])[0].logoUri).toBeNull();
+  });
 });
 
 describe("trade routes (MATCH-03, UNIT-011)", () => {

@@ -15,6 +15,7 @@ const RawMarket = z.object({
   metadata: z.object({
     name: z.string().nullish(),
     assetClass: z.string().nullish(),
+    logoUri: z.string().nullish(),
     calendar: z.object({ nextMarketTransitionUtc: z.string().nullish() }).loose().nullish(),
   }).loose().nullish(),
 }).loose();
@@ -22,6 +23,9 @@ type RawMarketT = z.infer<typeof RawMarket>;
 const RawMarkets = z.union([z.array(RawMarket), z.object({ markets: z.array(RawMarket) }).loose(), z.object({ data: z.array(RawMarket) }).loose()]);
 
 const INDEX_FUNDS = new Set(["SPY", "QQQ", "TLT", "SOXL"]);
+/** Logos come from Phoenix's own CDN over HTTPS; anything else is dropped rather than loaded from an unknown host. */
+const LOGO_ORIGIN = "https://phoenixcdn.trade/";
+const logoOf = (uri: string | null | undefined) => (uri && uri.startsWith(LOGO_ORIGIN) ? uri : null);
 function categoryOf(symbol: string, assetClass: string | null | undefined): MarketCategory {
   if (INDEX_FUNDS.has(symbol)) return "index";
   if (assetClass === "crypto") return "crypto";
@@ -41,6 +45,7 @@ export function normalizeMarkets(raw: unknown): MarketDefinition[] {
       id: String(m.assetId),
       symbol: m.symbol,
       displayName: m.metadata?.name ?? m.symbol,
+      logoUri: logoOf(m.metadata?.logoUri),
       category: categoryOf(m.symbol, m.metadata?.assetClass),
       lotDecimals: m.baseLotsDecimals,
       takerFee: m.takerFee,

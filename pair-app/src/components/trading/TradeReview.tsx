@@ -4,6 +4,7 @@ import { useNow } from "../../hooks/useNow";
 import { price, units, usd } from "../../shared/format";
 import { reviewStatus, type TradeReview as Review } from "../../systems/trade-execution";
 import { Notice } from "../ui/Notice";
+import { MarketLogo } from "../ui/MarketLogo";
 
 const sol = (lamports: number) => `${(lamports / 1e9).toFixed(6).replace(/0+$/, "")} SOL`;
 
@@ -28,7 +29,7 @@ export function TradeReview({ review, live, busy, onConfirm, onCancel, onRefresh
       <dl>
         {f.legs.map((l) => (
           <div key={l.symbol}>
-            <dt><i className={`key key-${l.side === "buy" ? (review.kind === "open" ? "long" : "short") : review.kind === "open" ? "short" : "long"}`} />{l.side === "buy" ? "Buy" : "Sell"} {l.symbol}</dt>
+            <dt><MarketLogo symbol={l.symbol} tone={l.side === "buy" ? (review.kind === "open" ? "long" : "short") : review.kind === "open" ? "short" : "long"} />{l.side === "buy" ? "Buy" : "Sell"} {l.symbol}</dt>
             <dd>{units(l.units)} {l.symbol}{l.expectedPrice ? <> at about {price(l.expectedPrice)}</> : null}
               <small>{l.side === "buy" ? "No higher than" : "No lower than"} {price(l.limitPrice)}{l.usd !== null ? `, about ${usd(l.usd)}` : ""}</small></dd>
           </div>

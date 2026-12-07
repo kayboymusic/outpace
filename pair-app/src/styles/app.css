@@ -313,3 +313,33 @@ h2 { margin: 0 0 18px; font-size: 1.5rem; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .chart-box .line { stroke-dashoffset: 0; }
 }
+
+/* ---------- Market logos (from Phoenix), shared by the app and the landing page ---------- */
+.mlogo { --logo: 20px; display: inline-grid; place-items: center; flex: none; width: var(--logo); height: var(--logo); border-radius: 50%; overflow: hidden; vertical-align: -0.2em;
+  background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08); color: #555; }
+.mlogo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Letter fallback. Sized on the inner span: a font size on .mlogo itself would shrink an em-based --logo. */
+.mlogo > span { font: 600 0.55em/1 var(--font); letter-spacing: 0; }
+.mlogo-dark { background: #111; color: #eee; }
+/* A ring in the buy or sell colour, with a gap so it reads as a ring rather than a border */
+.mlogo-long { box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 3px var(--long); }
+.mlogo-short { box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 3px var(--short); }
+.mlogo-pair { display: inline-flex; flex: none; vertical-align: middle; }
+.mlogo-pair .mlogo:first-child { position: relative; z-index: 1; } /* the market you buy sits in front */
+.mlogo-pair .mlogo { box-shadow: 0 0 0 2px var(--surface); }
+.mlogo-pair .mlogo + .mlogo { margin-left: calc(var(--logo) * -0.32); }
+.mlogo-pair:hover .mlogo + .mlogo, .card:has(a:hover) .mlogo-pair .mlogo + .mlogo, tr:hover .mlogo-pair .mlogo + .mlogo { margin-left: 2px; }
+.mlogo-pair .mlogo + .mlogo { transition: margin-left 0.25s var(--ease-out); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mlogo { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14); } }
+:root[data-theme="dark"] .mlogo { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14); }
+
+/* Where logos sit */
+.word > .mlogo { margin-right: 0.14em; vertical-align: -0.08em; }
+.card-sentence .mlogo { margin-right: 0.22em; vertical-align: -0.12em; }
+.card-head { display: flex; align-items: center; gap: 10px; }
+.summary dt, .review dt { align-items: center; }
+.summary dt .mlogo, .review dt .mlogo, .legs th .mlogo, .lp-demo-side dt .mlogo { margin-right: 2px; }
+.legs tbody th .mlogo { margin-right: 8px; }
+.pair-name .mlogo { margin-right: 2px; }
+.legend .mlogo { margin-left: -2px; }
+.history-list .mlogo-pair { margin-right: 4px; }

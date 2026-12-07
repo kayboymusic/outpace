@@ -440,3 +440,9 @@
   .lp-art-gap { opacity: 1; }
 }
 .lp-still [data-reveal] { opacity: 1; translate: none; }
+
+/* Market logos in the landing's table and hero (shared .mlogo styles live in app.css) */
+.lp .mlogo-long, .lp .mlogo-short, .lp .mlogo-pair .mlogo { --surface: var(--panel); }
+.lp-match { display: flex; align-items: center; gap: 12px; }
+.lp-match > span:last-child { display: grid; }
+.lp-f-head .mlogo { margin-right: 2px; }

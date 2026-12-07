@@ -11,6 +11,7 @@ import { resolveMatchups, type MatchupView } from "../../systems/discovery";
 import { tradePath } from "../../systems/market-registry";
 import { summarizeGap } from "../../systems/pair-analytics";
 import { signedPct } from "../../shared/format";
+import { MarketLogo, MarketPair } from "../../components/ui/MarketLogo";
 
 const SECTIONS = [["problem", "The problem"], ["how", "How it works"], ["why", "Why a pair"], ["compare", "How it's different"], ["not", "What this is not"]] as const;
 const HEADLINE = "Back one market against another.";
@@ -323,12 +324,12 @@ function HeroStory() {
         <path pathLength={1} d="M950 70 C 880 80, 860 170, 883 205" /><path pathLength={1} d="M930 256 C 920 300, 930 350, 962 360" />
       </svg>
       <div className="lp-float lp-f1" style={{ "--depth": 28 } as CSSProperties}>
-        <p className="lp-f-head"><i className="lp-sw lp-sw-long" />SOL<small>You buy</small></p>
+        <p className="lp-f-head"><MarketLogo symbol="SOL" tone="long" size={22} />SOL<small>You buy</small></p>
         <b>{s ? signedPct(s.longReturnPct) : "…"}</b><span>today</span>
         <MiniLine points={points} k="longReturnPct" cls="long" />
       </div>
       <div className="lp-float lp-f2" style={{ "--depth": -20 } as CSSProperties}>
-        <p className="lp-f-head"><i className="lp-sw lp-sw-short" />ETH<small>You sell</small></p>
+        <p className="lp-f-head"><MarketLogo symbol="ETH" tone="short" size={22} />ETH<small>You sell</small></p>
         <b>{s ? signedPct(s.shortReturnPct) : "…"}</b><span>today</span>
         <MiniLine points={points} k="shortReturnPct" cls="short" />
       </div>
@@ -390,9 +391,9 @@ function LiveRow({ view, i }: { view: Extract<MatchupView, { available: true }>;
   const gap = s?.gapPercentagePoints;
   return (
     <tr onClick={() => navigate(to)} data-reveal style={d(i)}>
-      <th scope="row"><Link to={to} onClick={(e) => e.stopPropagation()}>{pair.title}</Link><small>{pair.longSymbol} will beat {pair.shortSymbol}</small></th>
-      <td><span className="lp-sym"><i className="lp-sw lp-sw-long" />{pair.longSymbol}</span><small>{s ? signedPct(s.longReturnPct) : long.displayName}</small></td>
-      <td><span className="lp-sym"><i className="lp-sw lp-sw-short" />{pair.shortSymbol}</span><small>{s ? signedPct(s.shortReturnPct) : short.displayName}</small></td>
+      <th scope="row"><span className="lp-match"><MarketPair long={pair.longSymbol} short={pair.shortSymbol} size={30} /><span><Link to={to} onClick={(e) => e.stopPropagation()}>{pair.title}</Link><small>{pair.longSymbol} will beat {pair.shortSymbol}</small></span></span></th>
+      <td><span className="lp-sym"><MarketLogo symbol={pair.longSymbol} tone="long" />{pair.longSymbol}</span><small>{s ? signedPct(s.longReturnPct) : long.displayName}</small></td>
+      <td><span className="lp-sym"><MarketLogo symbol={pair.shortSymbol} tone="short" />{pair.shortSymbol}</span><small>{s ? signedPct(s.shortReturnPct) : short.displayName}</small></td>
       <td className="lp-num">{gap === undefined ? <span className="lp-dim">{history.status === "loading" ? "…" : "n/a"}</span>
         : <><b className={gap >= 0 ? "lp-ahead" : "lp-behind"}>{signedPct(gap).replace("%", "")}</b><small>points</small></>}</td>
       <td className="lp-col-chart">{history.status === "ready" && history.points ? <GapSparkline points={history.points} width={180} height={36} /> : <i className="lp-spark-skel" />}</td>
@@ -476,8 +477,8 @@ function PairDemo() {
           {presets.map(([label, m, g]) => <button key={label} type="button" aria-pressed={market === m && gap === g} onClick={() => { setMarket(m); setGap(g); }}>{label}</button>)}
         </div>
         <dl>
-          <div><dt><i className="lp-sw lp-sw-long" />Bought $100 of SOL</dt><dd>{money(sol)}</dd></div>
-          <div><dt><i className="lp-sw lp-sw-short" />Sold $100 of ETH</dt><dd>{money(-eth)}</dd></div>
+          <div><dt><MarketLogo symbol="SOL" tone="long" />Bought $100 of SOL</dt><dd>{money(sol)}</dd></div>
+          <div><dt><MarketLogo symbol="ETH" tone="short" />Sold $100 of ETH</dt><dd>{money(-eth)}</dd></div>
           <div className="lp-net"><dt>Your result</dt><dd className={net >= 0 ? "lp-good" : "lp-bad"} key={net}>{money(net)}</dd></div>
         </dl>
         <p className="lp-demo-note" aria-live="polite">{net === 0 ? "Level: the market moved, the pair didn't." : net > 0

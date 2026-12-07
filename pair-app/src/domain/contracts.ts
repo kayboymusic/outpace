@@ -20,6 +20,8 @@ export interface MarketDefinition {
   id: string; // canonical: the Phoenix asset ID
   symbol: string;
   displayName: string;
+  /** Phoenix's logo for the market (an image on phoenixcdn.trade), or null. */
+  logoUri?: string | null;
   category: MarketCategory;
   lotDecimals: number;
   takerFee: number;

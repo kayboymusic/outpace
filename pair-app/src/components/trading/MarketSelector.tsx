@@ -1,4 +1,5 @@
 import type { MarketCategory, MarketDefinition } from "../../domain/contracts";
+import { MarketLogo } from "../ui/MarketLogo";
 
 const GROUPS: [MarketCategory, string][] = [["equity", "Stocks"], ["index", "Index funds"], ["crypto", "Crypto"], ["commodity", "Commodities"], ["forex", "Currencies"]];
 
@@ -11,7 +12,7 @@ export function MarketSelector({ label, value, markets, disabledSymbol, onChange
 }) {
   return (
     <span className={`word word-${tone}`}>
-      <span aria-hidden="true">{value || "…"}</span>
+      {value && <MarketLogo symbol={value} size="0.74em" />}<span aria-hidden="true">{value || "…"}</span>
       <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}>
         {!markets.some((m) => m.symbol === value) && <option value={value}>{value}</option>}
         {GROUPS.map(([k, name]) => {
