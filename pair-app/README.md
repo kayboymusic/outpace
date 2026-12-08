@@ -3,6 +3,10 @@
 Back one market against another on [Phoenix](https://phoenix.trade) perpetuals, in one signature:
 "I think NVDA will beat AMD" buys NVDA and sells AMD for the same dollar amount.
 
+Live at [outpace-pairs.vercel.app](https://outpace-pairs.vercel.app), in simulation mode, with paper trading on
+Bitcoin vs Ethereum and NVIDIA vs AMD (a $1,000 practice balance, live Phoenix prices, no wallet needed). The project
+overview is in the [main README](../README.md).
+
 Built for the Solana *Perps and Prediction Markets* hackathon. **Unaudited prototype.** The full product and
 engineering specification is in [`../docs/`](../docs/); deviations from it are recorded in
 [ADR-016](../docs/ADR-016-scaffold-decisions.md).
